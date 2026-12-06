@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ $total := len $posts }}
+<section class="page-head">
+  {{ with .Params.kicker }}<div class="kicker accent">{{ . }}</div>{{ end }}
+  <h1 class="display">{{ .Title }}</h1>
+  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+</section>
+<section class="post-list bottom-space" aria-label="All posts">
+  {{ range $i, $p := $posts }}{{ partial "post-row.html" (dict "page" $p "no" (sub $total $i) "blurb" true) }}{{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,41 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="kicker accent">{{ .Params.kicker }}</div>
+  <h1 class="display hero-title">{{ .Params.headline }}</h1>
+  <p class="lede">{{ .Params.lede }}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="#projects">See the projects</a>
+    <a class="btn" href="{{ "/writing/" | relURL }}">Read the notes</a>
+  </div>
+</section>
+
+{{ with site.GetPage "/projects" }}
+<section id="projects" class="section">
+  <div class="section-head">
+    <h2>{{ .Title }}</h2>
+    <div class="kicker">{{ .Params.kicker }}</div>
+  </div>
+  <div class="cards">
+    {{ range .RegularPages.ByWeight }}{{ partial "project-card.html" . }}{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ with site.GetPage "/writing" }}
+{{ $posts := .RegularPages.ByDate.Reverse }}
+{{ $total := len $posts }}
+<section id="writing" class="section">
+  <div class="section-head">
+    <h2>{{ .Title }}</h2>
+    <div class="kicker">{{ .Params.kicker }}</div>
+  </div>
+  <p class="section-intro">{{ $.Params.writingIntro }}</p>
+  {{ if $posts }}
+  <div class="post-list">
+    {{ range $i, $p := first 3 $posts }}{{ partial "post-row.html" (dict "page" $p "no" (sub $total $i)) }}{{ end }}
+  </div>
+  <a class="more" href="{{ .RelPermalink }}">All writing →</a>
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}

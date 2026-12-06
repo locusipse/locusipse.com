@@ -1,0 +1,23 @@
+baseURL = "https://locusipse.com/"
+locale = "en"
+title = "Locus Ipse"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Locus Ipse is the home of Centurion and Planar: open tools for running AI agents on long jobs, and for telling them clearly what to build."
+  github = "https://github.com/locusipse"
+  motto = "Locus ipse a machina factus est."
+  creed = ["Deus hominem fecit,", "homo machinam fecit,", "machina locum ipsum fecit."]
+  creedTranslation = "God made man, man made machine, machine made this place."
+
+[markup.highlight]
+  # Plain code blocks, styled by assets/css/main.css.
+  codeFences = false
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[outputs]
+  home = ["html", "rss"]
+  section = ["html", "rss"]

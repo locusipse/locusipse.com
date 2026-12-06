@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ $no := 0 }}
+{{ range $i, $p := .CurrentSection.RegularPages.ByDate }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $no = add $i 1 }}{{ end }}{{ end }}
+<article class="article">
+  <a class="back kicker" href="{{ .CurrentSection.RelPermalink }}">← All writing</a>
+  <div class="kicker accent">NOTE {{ printf "%02d" $no }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></div>
+  <h1 class="display article-title">{{ .Title }}</h1>
+  {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
+  <div class="prose">{{ .Content }}</div>
+  <nav class="post-nav" aria-label="More posts">
+    <a href="{{ .CurrentSection.RelPermalink }}">← All writing</a>
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">Next: {{ .Title }} →</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

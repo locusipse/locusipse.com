@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="page-head">
+  {{ with .Params.kicker }}<div class="kicker accent">{{ . }}</div>{{ end }}
+  <h1 class="display">{{ .Title }}</h1>
+</section>
+<section class="rows">
+  {{ range .Params.rows }}
+  <div class="row">
+    <h2 class="kicker row-label">{{ .label }}</h2>
+    <p class="row-text">{{ .text }}</p>
+  </div>
+  {{ end }}
+</section>
+{{ with .Content }}<div class="prose about-prose">{{ . }}</div>{{ end }}
+<section class="creed" aria-label="Creed">
+  <p class="creed-latin" lang="la">{{ range $i, $l := site.Params.creed }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</p>
+  <p class="creed-english">{{ site.Params.creedTranslation }}</p>
+</section>
+{{ end }}

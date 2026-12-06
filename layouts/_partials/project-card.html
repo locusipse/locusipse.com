@@ -1,0 +1,7 @@
+<article class="card project-card">
+  <div class="kicker accent">{{ .Params.kicker }}</div>
+  <h3 class="project-name">{{ .Title }}</h3>
+  <p>{{ .Params.summary }}</p>
+  {{ with .Params.chips }}<div class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
+  <a class="more" href="{{ .RelPermalink }}">View {{ .Title }} →</a>
+</article>

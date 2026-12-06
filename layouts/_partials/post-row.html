@@ -1,0 +1,9 @@
+{{- /* Call with (dict "page" $p "no" $n "blurb" true) */ -}}
+<a class="post-row" href="{{ .page.RelPermalink }}">
+  <span class="kicker accent post-no">NOTE {{ printf "%02d" .no }}</span>
+  <span class="post-main">
+    <span class="post-title">{{ .page.Title }}</span>
+    {{ if .blurb }}{{ with .page.Description }}<span class="post-blurb">{{ . }}</span>{{ end }}{{ end }}
+  </span>
+  <time class="post-date" datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format "2 Jan 2006" }}</time>
+</a>

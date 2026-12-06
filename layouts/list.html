@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="page-head">
+  {{ with .Params.kicker }}<div class="kicker accent">{{ . }}</div>{{ end }}
+  <h1 class="display">{{ .Title }}</h1>
+  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+</section>
+<section class="post-list bottom-space">
+  {{ range .Pages }}<a class="post-row" href="{{ .RelPermalink }}"><span class="post-main"><span class="post-title">{{ .Title }}</span></span></a>{{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,8 @@
+<footer class="site-footer">
+  <span class="motto">{{ site.Params.motto }}</span>
+  <span class="footer-links">
+    <a href="{{ site.Params.github }}">GitHub</a>
+    <a href="{{ "/writing/" | relURL }}">Writing</a>
+    {{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+  </span>
+</footer>
