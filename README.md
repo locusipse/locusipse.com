@@ -2,6 +2,11 @@
 
 The Locus Ipse site: a landing page, project pages for Centurion and Planar, a blog, and an about page. Built with [Hugo](https://gohugo.io), no theme dependency.
 
+What the site does is in [docs/spec.md](docs/spec.md), how it is built in
+[docs/architecture.md](docs/architecture.md), and why in
+[docs/adr/](docs/adr/README.md). Rules for working here are in
+[AGENTS.md](AGENTS.md).
+
 ## Run it locally
 
 ```sh
