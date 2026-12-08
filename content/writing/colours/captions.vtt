@@ -1,22 +1,31 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:42.000
-Recorded preflight. The approved spec and Lua submission are checked against replay histories.
+00:00:00.000 --> 00:00:08.315
+Colours tests two properties of a workflow: whether dependent tasks run in order, and whether independent tasks can run concurrently.
 
-00:00:42.000 --> 00:00:48.000
-Live execution. Centurion starts the approved workflows.
+00:00:09.000 --> 00:00:16.354
+The specification gives each task a small, observable result. In the ordered case, two sessions write to the same file.
 
-00:00:48.000 --> 00:00:56.000
-Ordered sessions write red, then append blue.
+00:00:19.000 --> 00:00:25.633
+The parallel case uses three separate directories. Each branch must finish before the parent can collect its result.
 
-00:00:56.000 --> 00:01:03.000
-Explorer shows the ordered workflow history.
+00:00:29.000 --> 00:00:35.954
+This first sequence shows the reviewed workflow and its replay checks. The live execution footage begins with the launch.
 
-00:01:03.000 --> 00:01:11.500
-Three independent terminal sessions work in parallel.
+00:00:42.000 --> 00:00:45.019
+Centurion starts both workflows with the approved budget.
 
-00:01:11.500 --> 00:01:18.500
-The parent collects the three completed results.
+00:00:48.000 --> 00:00:52.315
+The first session writes red. The next session appends blue to the same file.
 
-00:01:18.500 --> 00:01:26.500
-Workbench reports ten passing execution and output checks.
+00:00:56.000 --> 00:01:00.379
+The recorded history shows that the first task finished before the second began.
+
+00:01:03.000 --> 00:01:07.234
+In the parallel run, the three outputs are red, the number two, and green.
+
+00:01:11.500 --> 00:01:15.733
+All three turns overlapped for just over nine and a half seconds.
+
+00:01:18.500 --> 00:01:25.777
+The parent collected all three results. The checks cover the files and the execution records. All ten checks passed.

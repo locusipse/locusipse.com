@@ -22,3 +22,5 @@ Some source links currently require repository access.
 - **Centurion** runs a reviewed Colours submission within its approved budget. [Implementation](https://github.com/locusipse/centurion/commit/b759107ff10d8b45b5d28541e5e9ab98fbca2c3b)
 - **Workbench** checks the output files and execution evidence together. [Grader](https://github.com/locusipse/product-workbench/commit/beec9513bf3ea7e3884b9b40255df998ed5e1aa1)
 - **Explorer** lets you trace a retained document back to the stage that produced it. [Implementation](https://github.com/locusipse/centurion-explorer/commit/e7148c8a6a1faf8a62734294082933b574302f8e)
+
+*Narration was generated locally using the author’s cloned voice.*
