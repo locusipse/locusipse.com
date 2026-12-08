@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:42.000
+Recorded preflight. The approved spec and Lua submission are checked against replay histories.
+
+00:00:42.000 --> 00:00:48.000
+Live execution. Centurion starts the approved workflows.
+
+00:00:48.000 --> 00:00:56.000
+Ordered sessions write red, then append blue.
+
+00:00:56.000 --> 00:01:03.000
+Explorer shows the ordered workflow history.
+
+00:01:03.000 --> 00:01:11.500
+Three independent terminal sessions work in parallel.
+
+00:01:11.500 --> 00:01:18.500
+The parent collects the three completed results.
+
+00:01:18.500 --> 00:01:26.500
+Workbench reports ten passing execution and output checks.
