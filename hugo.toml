@@ -2,7 +2,8 @@ baseURL = "https://locusipse.com/"
 locale = "en"
 title = "Locus Ipse"
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term"]
+[taxonomies]
+  tag = "tags"
 
 [params]
   description = "Locus Ipse is the home of Centurion and Planar: open tools for running AI agents on long jobs, and for telling them clearly what to build."

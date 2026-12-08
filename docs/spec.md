@@ -132,3 +132,7 @@ Hugo extended 0.171.1 (`hugo --gc --minify`) and deploys it to GitHub Pages
 ([.github/workflows/pages.yml](../.github/workflows/pages.yml)).
 [static/CNAME](../static/CNAME) sets the domain. One deploy runs at a time,
 and a new push waits for the running one instead of cancelling it.
+
+Writing posts can carry tags. Each tag links to a page listing its posts.
+The demo tag identifies demonstrations and machina identifies AI-generated posts.
+A demo post can include a local MP4 with captions, a poster and a direct viewing link.
