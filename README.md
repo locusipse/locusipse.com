@@ -44,6 +44,10 @@ Run `make` on its own to list every task:
 
 ## Writing a post
 
+For a filmed demonstration, use a Hugo page bundle at `content/writing/<slug>/index.md`. The existing `demo-video` shortcode takes an accessible title and reads `colours.mp4`, `poster.jpg` and `captions.vtt` beside the article. See the [Colours post](content/writing/colours/index.md) for the embed, direct video link and narration credit. The current shortcode fixes the MP4 filename to `colours.mp4`. Preview with `make drafts` before publishing.
+
+Add `tags: [demo, machina]` to an AI-generated demonstration, or `tags: [overview, machina]` to an AI-generated overview. Tag descriptions live under `content/tags/`.
+
 Add a Markdown file to `content/writing/`:
 
 ```md
