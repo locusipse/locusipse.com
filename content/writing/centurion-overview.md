@@ -19,7 +19,7 @@ At execution time, **Centurion Engine** schedules the steps and stores their his
 
 A developer can watch a local run from the command line or open **Centurion Explorer** to inspect it in a browser. Explorer connects a workflow step to its attempts, outputs, and available recordings. **Product Workbench** supplies end-to-end scenarios and grades the evidence they produce.
 
-The Colours demonstration shows why those are distinct jobs. Three correct files establish that three tasks produced the expected text. They tell us little about whether the tasks ran concurrently. Explorer exposes the execution history. Workbench checks it against the files to establish that the tasks overlapped and that their parent waited for all three. [Watch the Colours demonstration](/writing/colours/).
+The Colours demonstration shows why those are distinct jobs. Three correct files establish that three tasks produced the expected text. They tell us little about whether the tasks ran concurrently. Explorer exposes the execution history. Workbench checks it against the files to establish that the tasks overlapped and that their parent waited for all three. [Watch the Colours demonstration]({{< relref "/writing/colours" >}}).
 
 ## Where Centurion is headed
 
