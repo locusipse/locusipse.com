@@ -5,6 +5,8 @@ tags: [demo, machina]
 description: "The Colours scenario tests execution order and concurrency. All ten checks passed across two workflows."
 ---
 
+For an introduction to the components used in this demonstration, read [What is Centurion?](/writing/centurion-overview/).
+
 {{< demo-video "Colours workflow demonstration" >}}
 
 [Open the recording · 1 min 27 sec](colours.mp4)
