@@ -109,7 +109,7 @@ sequenceDiagram
 The workflow is [.github/workflows/deploy-pages.yml](../.github/workflows/deploy-pages.yml).
 Its concurrency group `pages` does not cancel a running deploy. The Hugo
 version is pinned there in `HUGO_VERSION`; the same version is named in
-[README.md](../README.md#run-it-locally) and [AGENTS.md](../AGENTS.md).
+[README.md](../README.md#getting-started) and [AGENTS.md](../AGENTS.md).
 
 `docs/` sits outside `content/`, so Hugo does not publish it.
 

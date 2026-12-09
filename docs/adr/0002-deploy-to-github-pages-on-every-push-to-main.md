@@ -35,6 +35,6 @@ branch and a draft PR, and the owner merges.
 
 - [.github/workflows/deploy-pages.yml](../../.github/workflows/deploy-pages.yml), its
   header comment and triggers, from the initial commit `2490296`.
-- [README.md](../../README.md#deploying), section "Deploying".
+- The README's section "Deploying", now [docs/guides/deploying.md](../guides/deploying.md).
 - [AGENTS.md](../../AGENTS.md#rules), rule "Every push to main deploys",
   added in `cde1ecd` and merged in PR #1.

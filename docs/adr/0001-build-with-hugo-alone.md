@@ -30,7 +30,7 @@ the PR that adds it.
   dependency" and the opening paragraph ("built against 0.171.1 with no
   theme dependency"), added in `cde1ecd` and merged in PR #1.
 - [README.md](../../README.md), opening line ("Built with Hugo, no theme
-  dependency") and [Run it locally](../../README.md#run-it-locally), from
+  dependency") and "Run it locally" (now [Getting started](../../README.md#getting-started)), from
   the initial commit `2490296`.
 - [.github/workflows/deploy-pages.yml](../../.github/workflows/deploy-pages.yml),
   `HUGO_VERSION: 0.171.1`.

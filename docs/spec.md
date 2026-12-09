@@ -65,7 +65,7 @@ first other project by weight.
 
 Each file in `content/writing/` is one post, with `title`, `date`,
 `description` and, while it is a draft, `draft: true`. How to start one is
-in [README.md](../README.md#writing-a-post).
+in [the guide to writing a post](guides/writing-a-post.md).
 
 - Posts are numbered by date: `NOTE 01` is the oldest. The number is
   computed on each build, so adding an older post renumbers the newer ones.
@@ -116,7 +116,7 @@ The site has a dark and a light theme.
 
 ## Commands
 
-[README.md](../README.md#run-it-locally) lists the `make` tasks. Two of them
+[README.md](../README.md#getting-started) lists the `make` tasks. Two of them
 have contracts beyond running Hugo:
 
 - `make post SLUG=<slug>` creates `content/writing/<slug>.md` as a draft
