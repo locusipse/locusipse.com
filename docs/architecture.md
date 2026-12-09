@@ -106,7 +106,7 @@ sequenceDiagram
     Pages-->>Dev: locusipse.com serves the new site
 ```
 
-The workflow is [.github/workflows/pages.yml](../.github/workflows/pages.yml).
+The workflow is [.github/workflows/deploy-pages.yml](../.github/workflows/deploy-pages.yml).
 Its concurrency group `pages` does not cancel a running deploy. The Hugo
 version is pinned there in `HUGO_VERSION`; the same version is named in
 [README.md](../README.md#run-it-locally) and [AGENTS.md](../AGENTS.md).

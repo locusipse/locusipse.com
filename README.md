@@ -66,4 +66,4 @@ Posts are numbered automatically by date (NOTE 01 is the oldest). An RSS feed is
 
 ## Deploying
 
-`.github/workflows/pages.yml` builds and publishes to GitHub Pages on every push to `main`. In the repo settings, set Pages to deploy from GitHub Actions. `static/CNAME` points the site at locusipse.com.
+`.github/workflows/deploy-pages.yml` builds and publishes to GitHub Pages on every push to `main`. In the repo settings, set Pages to deploy from GitHub Actions. `static/CNAME` points the site at locusipse.com.
