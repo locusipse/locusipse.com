@@ -32,5 +32,5 @@ the PR that adds it.
 - [README.md](../../README.md), opening line ("Built with Hugo, no theme
   dependency") and [Run it locally](../../README.md#run-it-locally), from
   the initial commit `2490296`.
-- [.github/workflows/pages.yml](../../.github/workflows/pages.yml),
+- [.github/workflows/deploy-pages.yml](../../.github/workflows/deploy-pages.yml),
   `HUGO_VERSION: 0.171.1`.

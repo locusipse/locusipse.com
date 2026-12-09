@@ -129,7 +129,7 @@ have contracts beyond running Hugo:
 
 A push to `main`, or a manual run of the workflow, builds the site with
 Hugo extended 0.171.1 (`hugo --gc --minify`) and deploys it to GitHub Pages
-([.github/workflows/pages.yml](../.github/workflows/pages.yml)).
+([.github/workflows/deploy-pages.yml](../.github/workflows/deploy-pages.yml)).
 [static/CNAME](../static/CNAME) sets the domain. One deploy runs at a time,
 and a new push waits for the running one instead of cancelling it.
 

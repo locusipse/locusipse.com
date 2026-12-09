@@ -20,7 +20,7 @@ lives; this guide adds the rules.
 | Site title, links, motto | [hugo.toml](hugo.toml) |
 | Styling, themes, the theme toggle | [assets/css/main.css](assets/css/main.css), [assets/js/theme.js](assets/js/theme.js) |
 | Project artwork and the engraving pipeline | `assets/images/`, [scripts/engrave.py](scripts/engrave.py) (`make art`) |
-| Deploying and the domain | [.github/workflows/pages.yml](.github/workflows/pages.yml), [static/CNAME](static/CNAME) |
+| Deploying and the domain | [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml), [static/CNAME](static/CNAME) |
 | What a project is, to describe it accurately | that project's own public `README.md` (its status line) and `AGENTS.md`. Never copy from products: it is private |
 | Git, writing and agent-guide rules; Python and shell | [project-standards](https://github.com/locusipse/project-standards) |
 | Raising a need, handing off work, or items addressed to this repository | [the company inbox](https://github.com/locusipse/products/tree/main/company/inbox), per [the inbox pattern](https://github.com/locusipse/project-standards/blob/main/general/inbox.md) |

@@ -4,7 +4,7 @@
 on 2026-12-05 in this repository's initial commit `2490296`.
 
 Decided: 2026-12-05, the initial commit `2490296`
-(.github/workflows/pages.yml, README.md); recorded in AGENTS.md on
+(.github/workflows/deploy-pages.yml, README.md); recorded in AGENTS.md on
 2026-12-06 (`cde1ecd`, PR #1).
 
 This record writes down a decision already made and recorded elsewhere in
@@ -27,13 +27,13 @@ branch and a draft PR, and the owner merges.
 - Merging is publishing: whatever lands on `main` is live on the next run.
 - A change that touches nothing published, such as these documents, still
   starts a deploy (the workflow's push trigger has no path filter,
-  [pages.yml](../../.github/workflows/pages.yml)).
+  [deploy-pages.yml](../../.github/workflows/deploy-pages.yml)).
 - Deploys run one at a time (concurrency group `pages`), and a running one
   is not cancelled.
 
 ## References
 
-- [.github/workflows/pages.yml](../../.github/workflows/pages.yml), its
+- [.github/workflows/deploy-pages.yml](../../.github/workflows/deploy-pages.yml), its
   header comment and triggers, from the initial commit `2490296`.
 - [README.md](../../README.md#deploying), section "Deploying".
 - [AGENTS.md](../../AGENTS.md#rules), rule "Every push to main deploys",

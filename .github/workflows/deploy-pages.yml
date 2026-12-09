@@ -1,4 +1,6 @@
 # Build the site with Hugo and publish it to GitHub Pages on every push to main.
+# This is a deploy, not a check: it runs no gates (`make build` runs locally
+# before a change merges) and never runs on pull requests or other branches.
 name: Deploy site
 
 on:
