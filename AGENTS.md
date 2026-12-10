@@ -13,14 +13,15 @@ lives; this guide adds the rules.
 | What the site does: pages, routes, front-matter fields, themes, publishing | [docs/spec.md](docs/spec.md) |
 | How it is built: templates, styling, the artwork pipeline, build and deploy | [docs/architecture.md](docs/architecture.md) |
 | Why a choice was made, and writing a new ADR | [docs/adr/README.md](docs/adr/README.md) |
-| Running, building and the `make` tasks | [README.md](README.md#run-it-locally), [Makefile](Makefile) |
+| Running, building and the `make` tasks | [README.md](README.md#getting-started), [Makefile](Makefile) |
+| Contributing from outside: prerequisites, checks, pull request rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | The landing page | [content/_index.md](content/_index.md), [layouts/home.html](layouts/home.html) |
 | A project's card and page | `content/projects/<project>.md`, `layouts/projects/` |
-| Blog posts | `content/writing/`, [README.md](README.md#writing-a-post) |
+| Blog posts | `content/writing/`, [docs/guides/writing-a-post.md](docs/guides/writing-a-post.md) |
 | Site title, links, motto | [hugo.toml](hugo.toml) |
 | Styling, themes, the theme toggle | [assets/css/main.css](assets/css/main.css), [assets/js/theme.js](assets/js/theme.js) |
 | Project artwork and the engraving pipeline | `assets/images/`, [scripts/engrave.py](scripts/engrave.py) (`make art`) |
-| Deploying and the domain | [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml), [static/CNAME](static/CNAME) |
+| Deploying and the domain | [docs/guides/deploying.md](docs/guides/deploying.md), [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml), [static/CNAME](static/CNAME) |
 | What a project is, to describe it accurately | that project's own public `README.md` (its status line) and `AGENTS.md`. Never copy from products: it is private |
 | Git, writing and agent-guide rules; Python and shell | [project-standards](https://github.com/locusipse/project-standards) |
 | Raising a need, handing off work, or items addressed to this repository | [the company inbox](https://github.com/locusipse/products/tree/main/company/inbox), per [the inbox pattern](https://github.com/locusipse/project-standards/blob/main/general/inbox.md) |

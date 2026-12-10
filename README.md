@@ -1,13 +1,20 @@
 # locusipse.com
 
-The Locus Ipse site: a landing page, project pages for Centurion and Planar, a blog, and an about page. Built with [Hugo](https://gohugo.io), no theme dependency.
+The source of the Locus Ipse public website: a landing page, project pages
+for Centurion and Planar, a blog and an about page. It is built with
+[Hugo](https://gohugo.io) alone, with no theme dependency, and published to
+GitHub Pages on every push to `main`.
 
-What the site does is in [docs/spec.md](docs/spec.md), how it is built in
-[docs/architecture.md](docs/architecture.md), and why in
-[docs/adr/](docs/adr/README.md). Rules for working here are in
-[AGENTS.md](AGENTS.md).
+## Status
 
-## Run it locally
+Status (2026-12-09): the landing page, the Centurion and Planar project
+pages, the about page, the dark and light themes and the RSS feeds are
+built and deployed. The blog holds two real posts, "What is Centurion?" and
+the Colours demonstration with its video; the six others are lorem ipsum
+placeholders. The `demo-video` shortcode reads only a file named
+`colours.mp4`.
+
+## Getting started
 
 ```sh
 brew install hugo
@@ -33,7 +40,7 @@ Run `make` on its own to list every task:
 | --- | --- |
 | `content/_index.md` | Landing page headline and intro |
 | `content/projects/*.md` | One file per project; the card on the landing page and the project page both come from it |
-| `content/writing/*.md` | Blog posts. The six there now are lorem ipsum stubs |
+| `content/writing/` | Blog posts. Six of them are lorem ipsum stubs |
 | `content/about.md` | About page rows |
 | `hugo.toml` | Site title, GitHub link, motto and creed |
 | `layouts/` | Templates |
@@ -42,28 +49,14 @@ Run `make` on its own to list every task:
 | `assets/images/` | Project artwork, as produced by `make art` |
 | `scripts/engrave.py` | The image processing behind `make art` |
 
-## Writing a post
+## Documentation
 
-For a filmed demonstration, use a Hugo page bundle at `content/writing/<slug>/index.md`. The existing `demo-video` shortcode takes an accessible title and reads `colours.mp4`, `poster.jpg` and `captions.vtt` beside the article. See the [Colours post](content/writing/colours/index.md) for the embed, direct video link and narration credit. The current shortcode fixes the MP4 filename to `colours.mp4`. Preview with `make drafts` before publishing.
-
-Add `tags: [demo, machina]` to an AI-generated demonstration, or `tags: [overview, machina]` to an AI-generated overview. Tag descriptions live under `content/tags/`.
-
-Add a Markdown file to `content/writing/`:
-
-```md
----
-title: "Post title"
-date: 2026-12-05
-description: "One line shown under the title and in the post list."
----
-
-Post body.
-```
-
-`make post SLUG=my-post` creates that file for you as a draft; remove `draft: true` to publish it.
-
-Posts are numbered automatically by date (NOTE 01 is the oldest). An RSS feed is generated at `/index.xml`.
-
-## Deploying
-
-`.github/workflows/deploy-pages.yml` builds and publishes to GitHub Pages on every push to `main`. In the repo settings, set Pages to deploy from GitHub Actions. `static/CNAME` points the site at locusipse.com.
+| Document | What it covers |
+|---|---|
+| [Spec](docs/spec.md) | What the site does: pages, routes, front-matter fields, themes, publishing |
+| [Architecture](docs/architecture.md) | How it is built: templates, styling, the artwork pipeline, build and deploy |
+| [Decisions](docs/adr/README.md) | Why choices were made |
+| [Writing a post](docs/guides/writing-a-post.md) | Adding a post, a filmed demonstration, tags |
+| [Deploying](docs/guides/deploying.md) | The Pages workflow, the repository setting and the domain |
+| [Contributing](CONTRIBUTING.md) | Prerequisites, checks and pull request rules |
+| [AGENTS.md](AGENTS.md) | Rules for working here |
