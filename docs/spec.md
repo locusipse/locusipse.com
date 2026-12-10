@@ -30,9 +30,9 @@ Taxonomy and term pages are turned off: the site has no tag or category
 pages.
 
 Every page has the same header (wordmark, Projects, Writing, About, GitHub,
-the theme toggle) and footer (the motto, GitHub, Writing, RSS). Its title is
-the site title on the landing page and `<page title> · Locus Ipse`
-elsewhere. Its meta and Open Graph description is the page's `description`,
+the theme toggle) and footer (the motto, GitHub, Writing, RSS, and the
+content licence, CC BY 4.0). Its title is the site title on the landing
+page and `<page title> · Locus Ipse` elsewhere. Its meta and Open Graph description is the page's `description`,
 or the site's when the page has none. Every page links the home RSS feed.
 
 ## Projects

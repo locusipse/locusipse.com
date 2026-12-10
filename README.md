@@ -60,3 +60,10 @@ Run `make` on its own to list every task:
 | [Deploying](docs/guides/deploying.md) | The Pages workflow, the repository setting and the domain |
 | [Contributing](CONTRIBUTING.md) | Prerequisites, checks and pull request rules |
 | [AGENTS.md](AGENTS.md) | Rules for working here |
+
+## License
+
+The written content, everything under `content/`, is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+([LICENSE-CONTENT](LICENSE-CONTENT)). The code, meaning the templates, styles,
+scripts and configuration, is licensed under MIT ([LICENSE](LICENSE)).
