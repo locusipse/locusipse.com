@@ -5,7 +5,6 @@ kicker: "01 · Harness"
 description: "A harness for building, running and measuring agent loops, on top of a durable workflow engine."
 summary: "A harness for agents, built on an embedded workflow engine. Workflows are written in Lua, every step lands in an event history, and a model call can be replayed like any other step."
 chips: ["durable workflows", "Lua", "replay"]
-github: "https://github.com/locusipse/centurion"
 license: "MIT"
 builtWith: "C++, Lua, SQLite"
 flowStep: 3
@@ -20,7 +19,7 @@ features:
     text: "Modular evals rerun unchanged when the model changes, so you can measure what a new model or a new loop design did."
   - title: "Swappable model backends"
     text: "One thin message format with an adapter per provider, so the model behind a loop can change without the loop changing."
-footnote: "Underneath sits [centurion-engine](https://github.com/locusipse/centurion-engine), the workflow engine on its own: small enough to embed in other applications."
+footnote: "Underneath sits Centurion Engine, the workflow engine on its own: small enough to embed in other applications."
 try: "[INSTALL AND FIRST-RUN COMMANDS]"
 ---
 

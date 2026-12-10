@@ -22,19 +22,17 @@ lives; this guide adds the rules.
 | Styling, themes, the theme toggle | [assets/css/main.css](assets/css/main.css), [assets/js/theme.js](assets/js/theme.js) |
 | Project artwork and the engraving pipeline | `assets/images/`, [scripts/engrave.py](scripts/engrave.py) (`make art`) |
 | Deploying and the domain | [docs/guides/deploying.md](docs/guides/deploying.md), [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml), [static/CNAME](static/CNAME) |
-| What a project is, to describe it accurately | that project's own public `README.md` (its status line) and `AGENTS.md`. Never copy from products: it is private |
+| What a project is, to describe it accurately | that project's own public `README.md` (its status line) and `AGENTS.md`. Copy nothing from private material |
 | Git, writing and agent-guide rules; Python and shell | [project-standards](https://github.com/locusipse/project-standards) |
-| Raising a need, handing off work, or items addressed to this repository | [the company inbox](https://github.com/locusipse/products/tree/main/company/inbox), per [the inbox pattern](https://github.com/locusipse/project-standards/blob/main/general/inbox.md) |
+| Raising a need or handing off work | [the inbox pattern](https://github.com/locusipse/project-standards/blob/main/general/inbox.md) |
 
 Register every new top-level directory or document in this table.
 
-## Owning product and inbox
+## Handing off work
 
-`products/company/` in the private products repository owns this site. To
-raise a need or hand off work, add a file to its inbox,
-[`products/company/inbox/`](https://github.com/locusipse/products/tree/main/company/inbox).
-Before starting work, check that inbox for items addressed to this
-repository. Copy nothing from products into this repository. How it works:
+The organization's private guides route needs and handoffs for this site.
+Public files here link to nothing private and copy nothing from it. How
+handoffs work in general:
 [the inbox pattern](https://github.com/locusipse/project-standards/blob/main/general/inbox.md).
 
 ## Rules
