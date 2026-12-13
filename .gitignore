@@ -2,3 +2,24 @@
 /resources/_gen/
 .hugo_build.lock
 .DS_Store
+
+# Operating system and editor files (git:no-generated-files)
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python (python:gitignore)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
