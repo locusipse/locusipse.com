@@ -10,7 +10,6 @@ enableRobotsTXT = true
   github = "https://github.com/locusipse"
   motto = "Locus ipse a machina factus est."
   creed = ["Deus hominem fecit,", "homo machinam fecit,", "machina locum ipsum fecit."]
-  creedTranslation = "God made man, man made machine, machine made this place."
 
 [markup.highlight]
   # Plain code blocks, styled by assets/css/main.css.

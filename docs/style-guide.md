@@ -45,7 +45,7 @@ Explain each project in a formal technical voice. Give examples and
 qualifications the space they require. Adapt the composition to the
 explanation. Credit narration in the article.
 
-Use the Latin motto and the occasional visual joke sparingly. The 404
+Leave the name and Latin phrases unexplained. Use the motto and the occasional visual joke sparingly. The 404
 page can reward a careful look with a snail on a milestone. Its links
 still need to make sense to anyone who misses the joke.
 

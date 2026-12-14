@@ -2,7 +2,7 @@
 title: "About Locus Ipse"
 layout: "about"
 kicker: "III · De loco"
-description: "Locus ipse means “the place itself.” We develop software for specifying the work of coding agents, recording its progress and examining its execution."
+description: "We build software to specify what coding agents should do, track their progress and examine how they carried out the work."
 ---
 
 ## The work of Locus Ipse
