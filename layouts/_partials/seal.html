@@ -1,0 +1,23 @@
+{{/* An eclipse, with the two branches drawn from the same set of leaves. */}}
+<svg class="seal" viewBox="-60 -58 120 116" fill="currentColor" aria-hidden="true">
+  {{/* Tilt the corona to clear the upper leaves of the right branch. */}}
+  <g transform="translate(0 -6) rotate(-11) scale(.71) translate(-48 -52)">
+    {{ range seq 0 23 }}
+      {{ if or (lt . 2) (gt . 4) }}
+        <path transform="rotate({{ mul . 15 }} 48 52)" d="M46.3 17 L48 {{ if modBool . 2 }}4{{ else }}10{{ end }} L49.7 17Z"/>
+      {{ end }}
+    {{ end }}
+    <path fill-rule="evenodd" d="M18 52a30 30 0 1 0 60 0a30 30 0 1 0 -60 0Z M50 40a10 10 0 1 0 20 0a10 10 0 1 0 -20 0Z"/>
+    <circle cx="81" cy="19" r="9"/>
+  </g>
+  {{ range slice -1 1 }}
+    <g transform="scale({{ . }} 1)">
+      <path d="M-12 53 Q66 33 41 -27" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      {{ range seq 0 7 }}
+        <g transform="rotate({{ sub (mul . 14) 14 }} 0 -2) translate(45 -10)">
+          <path d="M0 2Q-10 -1 -9 -13Q-2 -10 0 2M1 2Q1 -9 10 -15Q10 -4 1 2"/>
+        </g>
+      {{ end }}
+    </g>
+  {{ end }}
+</svg>

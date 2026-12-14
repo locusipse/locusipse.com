@@ -1,26 +1,37 @@
 ---
 title: "Planar"
 weight: 2
-kicker: "02 · Specs"
-description: "A workbench for spec shapes: try different ways of writing a spec for an agent without rewriting the plumbing."
-summary: "A workbench for spec shapes. Try different ways of writing a spec for an agent without rewriting the plumbing; every shape ends in one checked bundle."
-chips: ["spec shapes", "Markdown", "skills"]
+number: II
+task: Work tracking
+description: "Planar maintains a ledger of work across development sessions. A task records its owner, the next action and the commits associated with it. A change may already have been committed while its review remains open."
+summary: "Planar associates a task with its owner, related commits and next action. The ledger records what remains to be done when work passes from one session to another."
+firstLink: Example handoff
 github: "https://github.com/locusipse/planar"
-license: "MIT"
-builtWith: "Markdown and agent skills"
-flowStep: 1
-features:
-  - title: "Shapes, not one method"
-    text: "A spec shape is one way of writing a spec. Planar carries several and lets you switch between them."
-  - title: "Plain Markdown and skills"
-    text: "The interface is skills and Markdown files your coding agent already reads. There is no new language to learn."
-  - title: "One bundle at the end"
-    text: "Every shape ends in the same spec bundle, checked by a small validator, so whatever runs next gets a known input."
-  - title: "Built to compare"
-    text: "Take the same intent through different shapes, run them, and see which one held up."
-try: "[INSTALL AND FIRST-RUN COMMANDS]"
+plateNumber: III
+plate: "surveyors"
+plateTitle: "The surveyors"
+plateAlt: "Two surveyors set a line above a Roman road crossing a valley."
+chapter: "The work *ledger*"
+steps:
+  - number: I
+    title: Ownership
+    text: "An item identifies the work in progress and the person or agent responsible for it. A subsequent session can recover this context from the ledger."
+  - number: II
+    title: Commits
+    text: "A Git hook captures commits. Claiming a commit against a work item associates the change in the repository with the task it addresses."
+    note: "A single task can span several commits."
+  - number: III
+    title: Handoff
+    text: "The outgoing session records the outstanding action. A reviewer can then inspect the relevant change and the decision that remains open, even when the conversation that led to the change is unavailable."
+  - number: IV
+    title: Access
+    text: "The standalone and Python command-line programs use the same SQLite database. The Planar plugin provides skills for Claude Code and Codex that operate through the command line."
 ---
 
-There are many ways to write a spec for an agent, and no agreement on which works best. Planar treats the method itself as something you can experiment with.
+After installation, choose a private directory outside the tracked repository. From its parent directory, run the following command to inspect the state of the ledger without connecting to a remote service.
 
-A shape decides how the spec gets written. The bundle at the end stays the same, so you can change your method without changing anything downstream of it.
+```sh
+planar --directory ./work-ledger orient --offline
+```
+
+A new ledger may be empty. The handoff above illustrates a populated task and does not appear in a new ledger.

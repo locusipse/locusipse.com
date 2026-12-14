@@ -1,19 +1,21 @@
 {{ define "main" }}
-<section class="page-head">
-  {{ with .Params.kicker }}<div class="kicker accent">{{ . }}</div>{{ end }}
-  <h1 class="display">{{ .Title }}</h1>
-</section>
-<section class="rows">
-  {{ range .Params.rows }}
-  <div class="row">
-    <h2 class="kicker row-label">{{ .label }}</h2>
-    <p class="row-text">{{ .text }}</p>
+<section class="opening project about">
+  <div>
+    <div class="kicker">{{ .Params.kicker }}</div>
+    <h1>Locus <em>Ipse</em></h1>
+    <p class="lede">{{ .Description }}</p>
   </div>
-  {{ end }}
+  <figure>
+    {{ partial "plate.html" (dict "name" "workshop" "alt" "A stoneworker carves a column capital above the rooftops of Rome.") }}
+    <figcaption><i>Plate VII. &nbsp; The workshop</i><span>About</span></figcaption>
+  </figure>
 </section>
-{{ with .Content }}<div class="prose about-prose">{{ . }}</div>{{ end }}
-<section class="creed" aria-label="Creed">
-  <p class="creed-latin" lang="la">{{ range $i, $l := site.Params.creed }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</p>
-  <p class="creed-english">{{ site.Params.creedTranslation }}</p>
+<section class="chapter about-text">
+  <div class="prose">{{ .Content }}</div>
+  <aside class="inscription" aria-label="Creed">
+    {{ partial "seal.html" . }}
+    <p lang="la">{{ range $i, $l := site.Params.creed }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</p>
+    <p>{{ site.Params.creedTranslation }}</p>
+  </aside>
 </section>
 {{ end }}

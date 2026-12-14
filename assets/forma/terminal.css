@@ -1,0 +1,49 @@
+.terminal .commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.terminal .commands button {
+  border: 1px solid var(--rule);
+  padding: 10px 20px;
+}
+.terminal .transcript {
+  border: 1px solid var(--rule);
+  background: var(--tile);
+  margin-bottom: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.terminal .transcript code {
+  font-weight: bold;
+}
+.terminal .transcript code::before {
+  content: "$ ";
+  color: var(--green);
+}
+.terminal ol {
+  border-top: 1px solid var(--rule);
+  padding: 14px 0 0 3em;
+  font: 13px/1.5 var(--mono);
+  white-space: pre-wrap;
+}
+.terminal li::marker {
+  color: var(--red);
+}
+.terminal footer {
+  margin-top: auto;
+  font: 13px/1.5 var(--sans);
+  color: var(--muted);
+}
+@media (max-width: 540px) {
+  .terminal .transcript {
+    padding: 10px;
+  }
+  .terminal ol {
+    font-size: 12px;
+    padding-left: 2.4em;
+  }
+}

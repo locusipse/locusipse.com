@@ -1,7 +1,5 @@
 # How the site is built
 
-Status (2026-12-07): describes the site as built at `8a38b3d`.
-
 The site is a static site built by [Hugo](https://gohugo.io) from Markdown
 content, Go templates and one stylesheet, with no theme
 ([ADR-0001](adr/0001-build-with-hugo-alone.md)). GitHub Actions builds it
@@ -36,22 +34,53 @@ section:
 |---|---|
 | Landing page | `layouts/home.html` |
 | `/projects/` | `layouts/projects/list.html` |
-| A project | `layouts/projects/single.html` |
+| Project pages | `layouts/projects/single.html` |
 | `/writing/` | `layouts/writing/list.html` |
-| A post | `layouts/writing/single.html` |
+| Forma case study | `layouts/writing/forma.html` |
+| Colours | `layouts/writing/colours.html` |
+| A standard post | `layouts/writing/single.html` |
 | About (`layout: about`) | `layouts/about.html` |
 | Any other list or single page | `layouts/list.html`, `layouts/single.html` |
 | Not found | `layouts/404.html` |
 
-Two partials are shared between templates: `project-card.html` (the landing
-page and `/projects/`) and `post-row.html` (the landing page and
-`/writing/`). A post's number is not stored: the list templates count down
-from the number of posts, and `writing/single.html` finds the post's place
-in the section sorted by date.
+The projects index uses `project-card.html` for published project entries.
+Forma, Planar and Centurion are regular pages under `content/projects/`.
+The shared project template places a worked example after the opening.
+The `history` partial annotates the common interval and join. The `handoff`
+partial illustrates a Planar task and the `revision` partial compares
+Forma checks. The `forma` partial renders the six shapes and sample brief.
+The homepage and writing list
+share `post-row.html` and number the posts by date. The article template uses
+Hugo’s table of contents. A native disclosure starts open and collapses on
+small screens when scripting is available.
 
-The "Where it sits" section of `projects/single.html` looks up
-`/projects/planar` and `/projects/centurion` with `site.GetPage`, so it
-links a project only while its page exists.
+The homepage and Centurion page share the `join`, `recording-link` and `player`
+partials. `assets/js/player.js` opens a native dialog and seeks to the
+requested time. Without JavaScript the links open the article or recording.
+Each filmed case study keeps one MP4, a poster and English captions in
+its page bundle. The Colours and Forma templates use `video.html` to
+select the bundle’s MP4. Their chapter links seek within the inline player.
+The `demo-video` shortcode uses the same partial.
+The header has a skip link and a compact disclosure on phones. The theme
+script also handles Escape and focus leaving the menu.
+
+The three writing templates share `post-byline.html`, which links each
+tag to its Hugo term page. The Forma article uses the `forma-figure`
+shortcode to show a specification comparison, a game replay, a terminal
+recording and a walkthrough of the specification, plan, tasks, C source
+and test. When replacing the film, update the duration and chapter links
+in `layouts/writing/forma.html` from the recording’s chapter times.
+Keep the fractional seconds for seeking and round the visible labels.
+Each frame selects one figure with the `figure` query parameter so the
+browser does not scroll the article to an embedded fragment. The parent page uses
+`assets/js/figures.js` to fit the frame to its contents. Readers without
+JavaScript get a short text account.
+
+To refresh the figures, replace `assets/forma/` with the exported
+`figures/` directory and its adjacent JavaScript and CSS files. Keep the
+query parameter handling in `figures/player.js` and the matching
+`.embedded` selectors in `figures/index.html`. Keep the slide deck separate. Hugo publishes these resources only when it renders
+the shortcode. The site build needs no additional tools.
 
 ## Styling and theme
 
@@ -62,8 +91,8 @@ default; a `prefers-color-scheme: light` rule switches to light unless the
 paint, and `assets/js/theme.js` runs the toggle. Hugo minifies and
 fingerprints the stylesheet and the script.
 
-The fonts (Instrument Serif, JetBrains Mono, Space Grotesk) load from Google
-Fonts at page load; they are not part of the build.
+The site uses local font stacks led by Baskerville for headings and Georgia
+for prose. There are no remote font requests.
 
 ## Artwork
 
@@ -82,10 +111,28 @@ matches both themes ([ADR-0003](adr/0003-artwork-as-two-tinted-masks.md)).
   glows around the figure instead of showing as a pale box.
 
 The constants at the top of the script (`WIDTH`, `GAMMA`, `GLOW`, `HALO`)
-set these. In `.engraving` in the stylesheet, the ink mask is painted with
-the text colour in the light theme and the paper mask with a soft colour in
-the dark theme, and both get a soft edge fade. Pillow and NumPy are needed
-only for `make art`; the built images are committed.
+set these. The `plate.html` partial supplies fingerprinted mask URLs to CSS.
+The framed centurion and aqueduct plates switch masks with the theme.
+The homepage uses `centurion-fine`, a 1254 × 1254 AI-assisted redraw of
+the original 880 × 880 plate. Both mask pairs remain available. The
+redraw retains its native resolution so the fine strokes remain distinct
+on high-density screens.
+The ledger and milestone use the ink silhouette in both themes to keep the page around
+the drawing clear. The `road` variant combines the original aqueduct with
+a small AI-generated detail on its lower right road. The
+[style guide](style-guide.md) records the plate choices. The aqueduct,
+legion and ledger are original AI-generated
+illustrations encoded as 1200 × 800 masks. The architect, surveyors and forum
+are AI-generated 1536 × 1024 plates. The forum uses a wider crop on desktop
+and shows more of the illustration on phones. Pillow and NumPy are needed
+only for `make art`. The built assets live under `assets/images/`.
+
+The AI-generated workshop, scriptorium and milestone are 1200-pixel
+illustrations. `_partials/seal.html` draws the publisher’s mark as an
+inline SVG in the current accent colour. The seal places the 21 rays of
+the full corona between two mirrored laurel branches. The smaller `static/favicon.svg`
+and `static/workshop.jpg` are served directly. The favicon uses the browser’s
+colour preference and switches to ten broader rays at 24 pixels and below.
 
 ## Build and deploy
 

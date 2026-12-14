@@ -1,0 +1,16 @@
+<section class="chapter" id="shapes">
+  <div class="kicker">Forma</div>
+  <h2>Six specification <em>shapes</em></h2>
+  <div class="comparison">
+    {{ range .Params.shapes }}
+    <section><h3>{{ index . 0 }}</h3><p>{{ index . 1 }}</p></section>
+    {{ end }}
+  </div>
+</section>
+<section class="chapter first-run" id="first-run">
+  <div class="kicker">Authoring example</div>
+  <h2>A Lightweight <em>specification</em></h2>
+  <p>We gave Forma’s <code>lightweight</code> skill a brief for the shopping-list exporter in the preceding example.</p>
+  <blockquote>Specify a plain-text shopping-list export. Keep duplicates and insertion order. End each entry with a line feed. An empty list should produce zero bytes.</blockquote>
+  <p>The resulting Markdown file contains the requirements and acceptance checks. A reviewer can examine the proposed inputs against the two orderings above. Implementation and work tracking remain separate from the specification.</p>
+</section>

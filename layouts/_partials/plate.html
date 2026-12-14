@@ -1,0 +1,4 @@
+{{ $ink := resources.Get (printf "images/%s-ink.webp" .name) }}
+{{ $paper := resources.Get (printf "images/%s-paper.webp" .name) }}
+<div role="img" aria-label="{{ .alt }}" class="plate {{ .name }}"
+  style="--ratio: {{ $ink.Width }} / {{ $ink.Height }}; --ink: url('{{ ($ink | fingerprint).RelPermalink }}'); --paper: url('{{ ($paper | fingerprint).RelPermalink }}')"></div>

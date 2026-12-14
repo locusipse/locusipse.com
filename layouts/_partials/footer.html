@@ -1,9 +1,9 @@
-<footer class="site-footer">
-  <span class="motto">{{ site.Params.motto }}</span>
-  <span class="footer-links">
+<footer>
+  <span class="imprint" lang="la">{{ partial "seal.html" . }}{{ site.Params.motto }}</span>
+  <div class="links">
     <a href="{{ site.Params.github }}">GitHub</a>
-    <a href="{{ "/writing/" | relURL }}">Writing</a>
+    <a href="/writing/">Writing</a>
     {{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
     <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
-  </span>
+  </div>
 </footer>

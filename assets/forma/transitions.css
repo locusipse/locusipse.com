@@ -1,0 +1,76 @@
+:where(.replay) .stage {
+  background: var(--tile, transparent);
+  border: 1px solid var(--rule, #c6bfae);
+  overflow-wrap: anywhere;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 26px;
+}
+:where(.replay) .state {
+  text-align: center;
+  font: 15px var(--sans, Arial);
+}
+:where(.replay) .bridge {
+  text-align: center;
+  color: var(--green, inherit);
+}
+:where(.replay) .bridge svg {
+  width: 100%;
+  height: 42px;
+  display: block;
+}
+:where(.replay) .bridge code {
+  font-weight: bold;
+}
+:where(.replay) .bad {
+  color: var(--red, #94391e);
+}
+:where(.replay) .timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 13px 0;
+}
+:where(.replay) .timeline button {
+  font: 13px var(--mono, monospace);
+  flex: 1 0 38px;
+  padding: 13px 2px;
+  border-bottom: 2px solid var(--rule, #c6bfae);
+}
+:where(.replay) .timeline button[aria-pressed="true"] {
+  border-color: transparent;
+}
+:where(.replay) .timeline span {
+  font-size: 10px;
+  display: block;
+  margin-bottom: 5px;
+  opacity: 0.83;
+}
+:where(.replay) .bridge small {
+  color: inherit;
+}
+@media (max-width: 540px) {
+  :where(.replay) .stage {
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+    padding: 14px 7px;
+    gap: 5px;
+  }
+  :where(.replay) .bridge code,
+  :where(.replay) .timeline button {
+    font-size: 10px;
+  }
+  :where(.replay) .timeline {
+    gap: 2px;
+  }
+  :where(.replay) .state {
+    font-size: 12px;
+  }
+  :where(.replay) .timeline button {
+    min-height: 51px;
+  }
+  :where(.replay) .bridge {
+    font-size: 12px;
+  }
+}

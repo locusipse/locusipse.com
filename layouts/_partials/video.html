@@ -1,0 +1,4 @@
+<video id="recording" controls playsinline preload="none" poster="{{ .page.RelPermalink }}poster.jpg" aria-label="{{ .title }}">
+  <source src="{{ (.page.Resources.GetMatch "*.mp4").RelPermalink }}" type="video/mp4">
+  <track default kind="captions" src="{{ .page.RelPermalink }}captions.vtt" srclang="en" label="English">
+</video>

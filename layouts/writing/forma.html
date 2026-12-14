@@ -1,0 +1,36 @@
+{{ define "main" }}
+<article class="case">
+  <div class="case-title">
+    <a class="kicker" href="/writing/">Writing &nbsp; / &nbsp; Case study</a>
+    <h1>{{ strings.TrimSuffix " in Forma" .Title }} <em>in Forma</em></h1>
+    <p class="lede">{{ .Description }}</p>
+    {{ partial "post-byline.html" (dict "page" . "duration" "2 min 05 sec") }}
+  </div>
+  <div class="screening">
+    <div>
+      {{ partial "video.html" (dict "page" . "title" "Follow an occupied square from the Forma viewer to a test in C") }}
+      <p class="footage"><a href="forma.mp4">Open recording</a> · <a href="#account">Written account ↓</a></p>
+    </div>
+    <nav aria-label="Recording chapters">
+      <div class="kicker">In the recording</div>
+      {{ range slice (slice 0 "0:00" "Whose turn is it?") (slice 16.7 "0:17" "Inside the Forma viewer") (slice 41.9 "0:42" "Three specifications") (slice 73.5 "1:14" "From specification to C") (slice 109.4 "1:49" "Commands and game state") }}
+        <a href="{{ $.RelPermalink }}forma.mp4#t={{ index . 0 }}" data-play="{{ index . 0 }}"><i>{{ index . 1 }}</i>{{ index . 2 }}</a>
+      {{ end }}
+    </nav>
+  </div>
+  <div class="reading" id="account">
+    <aside>
+      <details class="contents" open>
+        <summary class="kicker">In this note</summary>
+        {{ .TableOfContents }}
+      </details>
+      <a class="related" href="/projects/forma/">Forma →</a>
+    </aside>
+    <div class="prose">{{ .Content }}
+      <nav class="post-nav" aria-label="More posts"><a href="/writing/">← All writing</a><a href="/projects/forma/">Forma →</a></nav>
+    </div>
+  </div>
+</article>
+{{ with resources.Get "js/figures.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ with resources.Get "js/player.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ end }}

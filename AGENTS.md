@@ -15,6 +15,10 @@ lives; this guide adds the rules.
 | Why a choice was made, and writing a new ADR | [docs/adr/README.md](docs/adr/README.md) |
 | Running, building and the `make` tasks | [README.md](README.md#getting-started), [Makefile](Makefile) |
 | Contributing from outside: prerequisites, checks, pull request rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Public prose, headings, captions and link labels | [docs/writing-guide.md](docs/writing-guide.md) |
+| Editorial direction, engravings and preserving iterations | [docs/style-guide.md](docs/style-guide.md) |
+| Original redesign brief and visual directions | [docs/design-brief.md](docs/design-brief.md) |
+| Interactive homepage studies | [Comparison](docs/compare.html), [docs/homepage.html](docs/homepage.html) |
 | The landing page | [content/_index.md](content/_index.md), [layouts/home.html](layouts/home.html) |
 | A project's card and page | `content/projects/<project>.md`, `layouts/projects/` |
 | Blog posts | `content/writing/`, [docs/guides/writing-a-post.md](docs/guides/writing-a-post.md) |
@@ -37,6 +41,11 @@ handoffs work in general:
 
 ## Rules
 
+- **Writing.** Follow the [writing guide](docs/writing-guide.md). Explain the
+  software in formal prose. Avoid sales language and arbitrary length limits.
+- **Design.** Follow the [editorial style guide](docs/style-guide.md).
+  Preserve earlier plates and previews under distinct names. Record changes
+  to the direction and the reasons for them in the guide.
 - **Public.** Everything here is published. Never name or describe private
   repositories' unreleased plans, funding or people.
 - **Describe what is built.** A project page says what the project does
@@ -48,6 +57,9 @@ handoffs work in general:
 - **Posts start as drafts** (`make post`), and are published by removing
   `draft: true`. The lorem ipsum posts are placeholders: don't present them as
   real writing.
+- **Public links.** Check repository links and installation instructions
+  without signing in before pushing. Where source is unavailable, link
+  to the published case study instead.
 - **Every push to `main` deploys.** Changes go through a branch and a draft
   PR, and the owner merges, per
   [project-standards' git rules](https://github.com/locusipse/project-standards/blob/main/general/git.md)

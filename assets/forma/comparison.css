@@ -1,0 +1,65 @@
+:where(.comparison) .tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+:where(.comparison) .tabs button {
+  overflow-wrap: anywhere;
+  border: 1px solid var(--rule, #c6bfae);
+  font: 22px var(--display, Baskerville, Georgia);
+  padding: 12px 3px;
+}
+:where(.comparison) .tabs span {
+  display: block;
+  font: 12px var(--sans, Arial);
+  margin-top: 6px;
+}
+:where(.comparison) .tabs button[aria-pressed="true"] {
+  background: var(--tint, #f3e2d4);
+  color: var(--red, #94391e);
+  border-color: currentColor;
+}
+:where(.comparison) .sheet {
+  margin: 18px 0;
+  min-height: 195px;
+}
+:where(.comparison) .sheet code {
+  display: block;
+  border-bottom: 1px solid var(--rule, #c6bfae);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+  color: var(--muted, inherit);
+}
+:where(.comparison) .excerpt.code {
+  font-family: var(--mono, monospace);
+}
+:where(.comparison) .excerpt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 1.48;
+}
+
+:where(.comparison) .sheet b {
+  color: var(--red, #94391e);
+}
+@media (max-width: 540px) {
+  :where(.comparison) .tabs {
+    gap: 5px;
+  }
+  :where(.comparison) .tabs button {
+    font-size: 17px;
+  }
+  :where(.comparison) .tabs span {
+    font-size: 10px;
+  }
+  :where(.comparison) .sheet {
+    padding: 13px;
+    min-height: 258px;
+  }
+  :where(.comparison) .sheet code {
+    font-size: 11px;
+  }
+}

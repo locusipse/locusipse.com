@@ -1,0 +1,15 @@
+<section class="chapter" id="example">
+  <div class="kicker">Colours &nbsp; / &nbsp; Parallel workflow</div>
+  <h2>Three branches, <em>one join</em></h2>
+  <div class="history">
+    <div>{{ .Content }}
+      <dl class="record">
+        <dt>Overlap begins</dt><dd>The last of the three sessions begins. The other two are already running.</dd>
+        <dt>+9.525 s</dt><dd>One session finishes. The interval common to all three ends here.</dd>
+        <dt>Join</dt><dd>After all three sessions finish, the parent collects one result from each branch.</dd>
+      </dl>
+    </div>
+    <aside>{{ partial "join.html" . }}Schematic · The shaded interval is common to all three sessions. The lengths of the branches are illustrative.</aside>
+  </div>
+  <div class="actions"><a href="/writing/colours/">Experimental results →</a>{{ partial "recording-link.html" . }}</div>
+</section>

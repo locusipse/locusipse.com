@@ -1,0 +1,18 @@
+<section class="chapter" id="example">
+  <div class="kicker">Shopping list &nbsp; / &nbsp; TEST-2</div>
+  <h2>Insertion order and <em>byte order</em></h2>
+  <div class="intro">{{ .Content }}</div>
+  <div class="comparison">
+    <section>
+      <h3><i>v1.</i> Identical results</h3>
+      <p>The first entry is <code>Tea</code>. In UTF-8 byte order, uppercase <code>T</code> precedes lowercase <code>a</code>. Sorting the entries leaves their order unchanged.</p>
+      <dl><dt>Required</dt><dd>Tea → apples</dd><dt>Sorted</dt><dd>Tea → apples</dd></dl>
+    </section>
+    <section>
+      <h3><i>v3.</i> Different results</h3>
+      <p>The revised check begins with <code>tea</code>. Lowercase <code>t</code> follows <code>a</code>, so the sorting exporter writes <code>apples</code> first. The requirement remains unchanged.</p>
+      <dl><dt>Required</dt><dd>tea → apples</dd><dt>Sorted</dt><dd>apples → tea</dd></dl>
+    </section>
+  </div>
+  <p class="qualification">Versions 2 and 4 recast the preceding specifications as single documents. Version 2 inherits the original check’s ambiguity. Version 4 preserves the correction. The four versions retain the same requirement identifiers.</p>
+</section>

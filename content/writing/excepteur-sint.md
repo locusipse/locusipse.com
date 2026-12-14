@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Excepteur sint occaecat cupidatat"
 date: 2026-11-15
 description: "Non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Forma · Four working figures</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <style>
+    body {
+      margin: auto;
+      width: min(92%, 790px);
+      padding: 36px 0 72px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px double;
+      padding-bottom: 13px;
+      font: 26px var(--display);
+    }
+    .source {
+      background: var(--tile);
+      border: 1px solid var(--rule);
+      padding: 16px 20px;
+      text-align: center;
+      margin: auto;
+      width: fit-content;
+      box-shadow: 3px 3px 0 var(--rule);
+      line-height: 1.35;
+    }
+    .source code {
+      color: var(--red);
+    }
+    .branch {
+      display: block;
+      width: 100%;
+      height: 55px;
+      color: var(--rule);
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 14px 0;
+      background: var(--rule);
+      gap: 1px;
+    }
+    .board span {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      background: var(--tile);
+      font: normal clamp(28px, 5vw, 48px) var(--display);
+      color: var(--green);
+    }
+    .board .x {
+      color: var(--red);
+    }
+    .board .hit {
+      background: var(--tint);
+      outline: 2px solid var(--red);
+      outline-offset: -2px;
+    }
+    .board .new {
+      background: var(--wash);
+    }
+    p {
+      max-width: 670px;
+    }
+    @media (max-width: 540px) {
+      body {
+        padding-top: 22px;
+      }
+      .source {
+        font-size: 16px;
+        padding: 13px;
+      }
+      .board span {
+        font-size: 23px;
+      }
+      .branch {
+        height: 38px;
+      }
+    }
+    body:has(figure:is(:target, .embedded)) > :not(figure:is(:target, .embedded)) {
+      display: none;
+    }
+    body:has(figure:is(:target, .embedded)) {
+      padding: 0;
+      width: min(94%, 700px);
+    }
+    body.in-deck:has(figure:is(:target, .embedded)) {
+      display: flex;
+      align-items: center;
+      width: 92%;
+    }
+    .in-deck figure:is(:target, .embedded) {
+      width: 100%;
+      min-width: 0;
+    }
+    /* Leave the bottom edge clear for Reveal's step arrows. */
+    .in-deck.presentation figure:is(:target, .embedded) {
+      border-bottom-color: transparent;
+    }
+    .in-deck.presentation .controls {
+      border-top-color: transparent;
+    }
+    .in-deck .board {
+      max-width: 290px;
+      margin-inline: auto;
+    }
+    .in-deck .controls {
+      padding-right: 90px;
+    }
+    @media (orientation: portrait) {
+      .in-deck .controls {
+        padding-right: 0;
+        padding-bottom: 64px;
+      }
+    }
+    .in-deck.inset figure:is(:target, .embedded) {
+      border: none;
+      padding: 24px;
+    }
+    .in-deck.inset .controls {
+      padding: 18px 0 0;
+      border: none;
+      font-size: 22px;
+    }
+    .in-deck.inset .controls div,
+    .in-deck.inset #trace .timeline,
+    .in-deck.inset #trace .bar {
+      display: none;
+    }
+    .in-deck.inset #trace .state,
+    .in-deck.inset #trace .bridge code {
+      font-size: 20px;
+    }
+    figure:is(:target, .embedded) {
+      margin: 0;
+    }
+  </style>
+  <link rel="stylesheet" href="../comparison.css" />
+  <link rel="stylesheet" href="../transitions.css" />
+  <link rel="stylesheet" href="../terminal.css" />
+  <link rel="stylesheet" href="../walkthrough.css" />
+  <body class="studio-theme studio-figures">
+    <header>
+      Locus Ipse <small>Forma &nbsp; / &nbsp; Figure studies</small>
+    </header>
+    <h1>One rule, <em>three shapes</em></h1>
+    <p>
+      X has taken the centre square. O tries to play there. If the game leaves
+      the board untouched but passes the turn back to X, has it followed the
+      rule?
+    </p>
+    <figure id="shapes">
+      <div class="bar">
+        <small>Fig. I &nbsp; / &nbsp; Specification</small
+        ><button class="play">Pause</button>
+      </div>
+      <h2>Follow the rule into each document.</h2>
+      <div class="source">
+        <code>place-mark.2</code><br />Reject an occupied square and preserve
+        the turn.
+      </div>
+      <svg
+        class="branch"
+        viewBox="0 0 600 55"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M300 0V12Q300 25 286 25H108Q96 25 96 38V55" />
+        <path d="M300 0V55" />
+        <path d="M300 0V12Q300 25 314 25H492Q504 25 504 38V55" />
+        <circle class="pulse" r="4" />
+      </svg>
+      <div class="tabs"></div>
+      <div class="sheet">
+        <code></code>
+        <div class="excerpt"></div>
+      </div>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous shape">←</button
+          ><button aria-label="Next shape">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <h1>Whose turn <em>is it?</em></h1>
+    <p>
+      Compare the board and the next player on either side of each command. The
+      second move is the one that matters.
+    </p>
+    <figure id="trace">
+      <div class="bar">
+        <small>Fig. II &nbsp; / &nbsp; Recorded C execution</small
+        ><button class="play">Pause</button>
+      </div>
+      <h2>A rejected move preserves <em>the turn.</em></h2>
+      <div class="stage">
+        <div class="state">
+          <small>Before</small>
+          <div class="board"></div>
+          <span></span>
+        </div>
+        <div class="bridge">
+          <code></code
+          ><svg viewBox="0 0 100 42" aria-hidden="true">
+            <path class="shaft" d="M4 21H96" />
+            <path d="M87 13L96 21L87 29" />
+            <circle class="pulse" r="4" cy="21" /></svg
+          ><small></small>
+        </div>
+        <div class="state">
+          <small>After</small>
+          <div class="board"></div>
+          <span></span>
+        </div>
+      </div>
+      <div class="timeline"></div>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous command">←</button
+          ><button aria-label="Next command">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure id="terminal">
+      <div class="bar">
+        <small>Fig. III &nbsp; / &nbsp; Recorded terminal</small>
+        <button class="play">Pause</button>
+      </div>
+      <h2>Where does <em>place-mark.2</em> appear?</h2>
+      <div class="commands"></div>
+      <div class="transcript">
+        <code></code>
+        <ol aria-label="Recorded output lines"></ol>
+        <footer></footer>
+      </div>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous recording">←</button>
+          <button aria-label="Next recording">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <figure id="code" class="walkthrough">
+      <div class="bar">
+        <small>Fig. IV &nbsp; / &nbsp; From specification to C</small>
+        <button class="play">Pause</button>
+      </div>
+      <h2>Why does <em>O</em> keep the turn?</h2>
+      <div class="passages" role="group" aria-label="Select a passage"></div>
+      <div class="listing">
+        <div class="file-head">
+          <code class="filename"></code><span class="counter"></span>
+        </div>
+        <div class="source-lines"></div>
+      </div>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous passage">←</button
+          ><button aria-label="Next passage">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <script src="./data.js"></script>
+    <script type="module" src="./player.js"></script>
+  </body>
+</html>

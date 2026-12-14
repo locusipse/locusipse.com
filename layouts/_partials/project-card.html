@@ -1,7 +1,5 @@
-<article class="card project-card">
-  <div class="kicker accent">{{ .Params.kicker }}</div>
-  <h3 class="project-name">{{ .Title }}</h3>
-  <p>{{ .Params.summary }}</p>
-  {{ with .Params.chips }}<div class="chips">{{ range . }}<span>{{ . }}</span>{{ end }}</div>{{ end }}
-  <a class="more" href="{{ .RelPermalink }}">View {{ .Title }} →</a>
+<article class="entry" id="{{ .Title | anchorize }}">
+  <h2><i>{{ .Params.number }}.</i> <a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <div><h3>{{ .Params.task }}</h3><p>{{ .RawSummary }}</p></div>
+  {{ if .Params.github }}<a href="{{ .Params.github }}">{{ .Title }} on GitHub ↗</a>{{ else }}<a href="{{ .Params.caseStudy }}">{{ .Params.caseLabel }} →</a>{{ end }}
 </article>

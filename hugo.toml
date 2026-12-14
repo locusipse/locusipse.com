@@ -6,7 +6,7 @@ enableRobotsTXT = true
   tag = "tags"
 
 [params]
-  description = "Locus Ipse is the home of Centurion and Planar: open tools for running AI agents on long jobs, and for telling them clearly what to build."
+  description = "Locus Ipse develops Forma, Planar and Centurion, software for specification, work tracking and the execution of agent workflows."
   github = "https://github.com/locusipse"
   motto = "Locus ipse a machina factus est."
   creed = ["Deus hominem fecit,", "homo machinam fecit,", "machina locum ipsum fecit."]

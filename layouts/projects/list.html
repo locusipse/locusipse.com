@@ -1,9 +1,17 @@
 {{ define "main" }}
-<section class="page-head">
-  {{ with .Params.kicker }}<div class="kicker accent">{{ . }}</div>{{ end }}
-  <h1 class="display">{{ .Title }}</h1>
+<section class="catalogue">
+  <div class="catalogue-head">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+  </div>
+  <figure>
+    {{ partial "plate.html" (dict "name" "forum" "alt" "A Roman forum under construction, with columns and wooden scaffolding.") }}
+    <figcaption><i>Plate IV. &nbsp; The forum</i><span>Locus Ipse</span></figcaption>
+  </figure>
 </section>
-<section class="cards bottom-space">
-  {{ range .RegularPages.ByWeight }}{{ partial "project-card.html" . }}{{ end }}
+<section class="register" aria-label="Project directory">
+  {{ range .RegularPages.ByWeight }}
+    {{ partial "project-card.html" . }}
+  {{ end }}
 </section>
 {{ end }}
