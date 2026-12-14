@@ -15,7 +15,6 @@
   <aside class="inscription" aria-label="Creed">
     {{ partial "seal.html" . }}
     <p lang="la">{{ range $i, $l := site.Params.creed }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</p>
-    <p>{{ site.Params.creedTranslation }}</p>
   </aside>
 </section>
 {{ end }}
