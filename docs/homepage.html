@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" class="editorial">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locus Ipse · Centurion</title>
+<script>
+const concept = location.search.slice(1)
+if (['instrument','roman'].includes(concept)) document.documentElement.className = concept
+</script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f6f2e7;--fg:#26271e;--muted:#5d5d50;--accent:#8e3320;--display:Baskerville,"Times New Roman",serif;--mono:Menlo,monospace;--tracking:-.045em;--radius:2px}
+.instrument{--bg:#0b1013;--fg:#f0f4f5;--muted:#a6b4bf;--accent:#61edbc;--display:"Helvetica Neue",Arial,sans-serif;--tracking:-.055em;--radius:5px}
+.roman{--bg:#faf6ee;--fg:#221f1c;--muted:#645b53;--accent:#c63714;--display:"Helvetica Neue",Arial,sans-serif;--tracking:-.065em;--radius:40px}
+.editorial.alt,.roman.alt{--bg:#211e1b;--fg:#faf4e8;--muted:#cfc4b7;--accent:#ff896a}
+.instrument.alt{--bg:#f6faf9;--fg:#10191a;--muted:#445955;--accent:#006849}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Helvetica Neue",Arial,sans-serif;--line:color-mix(in srgb,var(--fg) 23%,transparent);--wash:color-mix(in srgb,var(--accent) 9%,transparent)}
+main,header,footer{width:min(88%,1260px);margin:auto}
+a,button,summary{color:inherit;cursor:pointer;text-underline-offset:5px}
+a{text-decoration:none}
+a:hover,summary:hover{color:var(--accent);text-decoration:underline}
+button{border:none;background:none;padding:0;font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+header,nav,.logo,.actions,.bar,footer,.primary,.links{display:flex;align-items:center;gap:24px}
+header,footer,.bar{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo{font:600 25px var(--display);letter-spacing:-.045em;gap:12px}
+.logo svg{width:36px;height:36px;color:var(--accent)}
+.editorial .logo{font-size:34px;font-weight:normal}
+.editorial header{border-bottom:4px double}
+.roman .logo{font:22px "Times New Roman",serif;letter-spacing:.13em;text-transform:uppercase}
+nav,summary,footer,.actions,.more{font-size:15px;font-weight:500}
+nav{gap:36px}
+header button{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+header button:hover{border-color:var(--accent)}
+details,.standard,.engraved,.trace,.record,.question,.instrument .standard,.roman .standard,.instrument .classic,.roman .classic{display:none}
+.editorial .engraved,.instrument .trace,.instrument .standard,.roman .record,.roman .question{display:block}
+.hero{padding:64px 0 74px;display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:5%}
+.tag,.label,.number,figcaption,.bar,code{font:12px/1.5 var(--mono);letter-spacing:.07em}
+.tag,.label,.number,.bar{text-transform:uppercase}
+.tag,.number,.more,em{color:var(--accent)}
+.tag{display:flex;align-items:center;gap:12px}
+.tag:before{content:"";width:35px;height:2px;background:currentColor}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:500 clamp(54px,6.35vw,91px)/.99 var(--display);letter-spacing:var(--tracking);text-wrap:balance}
+h1{margin:26px 0}
+.editorial h1{font-size:clamp(60px,6.85vw,99px);line-height:.96}
+p{color:var(--muted);font-size:18px;max-width:54ch}
+.lead{max-width:49ch;font-size:20px}
+.actions{margin-top:34px;flex-wrap:wrap;gap:18px 26px}
+.primary{background:var(--accent);color:var(--bg);border-radius:var(--radius);gap:10px;padding:16px 21px;font-weight:600}
+.primary:hover{color:var(--bg);text-decoration:none;filter:brightness(1.14)}
+.primary:before{content:"";border:6px solid transparent;border-right:none;border-left:10px solid}
+.primary small{font:12px var(--mono);border-left:1px solid;padding-left:10px}
+.actions>a:last-child{border-bottom:1px solid var(--line)}
+.actions>a:last-child:hover{text-decoration:none;border-color:currentColor}
+.engraved{padding:9px;border:1px solid var(--fg);position:relative}
+.art{aspect-ratio:1;background:var(--fg);mask:url(../assets/images/centurion-ink.webp) center/contain no-repeat}
+.alt .art{mask-image:url(../assets/images/centurion-paper.webp)}
+.engraved figcaption{display:flex;justify-content:space-between;padding:10px 3px 2px;letter-spacing:0}
+.engraved b{color:var(--accent)}
+.editorial .lead,.editorial article p{font:22px/1.4 Georgia,serif}
+.instrument .hero{display:block;padding:55px 0}
+.instrument .intro{display:grid;grid-template-columns:1.28fr 1fr;gap:4%;align-items:end}
+.instrument .tag:before{width:8px;height:8px;box-shadow:0 0 0 5px var(--wash)}
+.instrument h1{font-size:clamp(44px,5.05vw,73px);margin:20px 0 0;line-height:1.04}
+.instrument em{font-style:normal}
+.instrument .lead{font-size:18px}
+.instrument .actions{margin-top:24px}
+.trace{margin-top:48px;border:1px solid var(--line);background:color-mix(in srgb,var(--fg) 3%,var(--bg));border-radius:9px}
+.bar{padding:16px 24px;border-bottom:1px solid var(--line);letter-spacing:.03em}
+.bar strong{color:var(--accent);font-weight:500}
+.trace .bar span{text-transform:none;font-size:14px}
+.track{display:grid;grid-template-columns:140px 1fr 86px;align-items:center;gap:16px;padding:0 24px;font:14px var(--mono)}
+.track>span:last-child{text-align:right}
+.track+.track{border-top:1px solid color-mix(in srgb,var(--fg) 8%,transparent)}
+.track i{display:block;height:57px;position:relative;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/10%}
+.track i:before{content:"";position:absolute;inset:0 23% 0 18%;background:var(--wash);border-inline:1px dashed var(--accent)}
+.track i:after{content:"";position:absolute;inset:17px var(--end) 17px var(--start);background:repeating-linear-gradient(120deg,transparent 0 5px,#0002 5px 7px),var(--accent);border-radius:3px}
+.track.head{height:70px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.head b{margin:0 23% 0 18%;text-align:center;border:solid var(--accent);border-width:0 1px 1px;color:var(--accent);font:500 15px var(--mono);letter-spacing:0;text-transform:none;padding-bottom:6px}
+.trace figcaption{padding:20px 24px;border-top:1px solid var(--line);display:flex;gap:24px;align-items:center;color:var(--muted);letter-spacing:0}
+.trace figcaption b{color:var(--fg);font-weight:500;font-size:14px}
+.trace figcaption a{margin-left:auto;color:var(--accent)}
+.roman .hero{grid-template-columns:1.28fr 1fr;gap:7%;padding:100px 0}
+.roman h1{font-size:clamp(62px,7.6vw,110px);line-height:.94;font-weight:500}
+.roman em{font-style:normal}
+.roman .tag:before{width:11px;height:11px;border-radius:50%}
+.record{border-block:2px solid var(--accent);padding:20px 0}
+.record .bar{padding:0 0 20px;color:var(--accent)}
+.record h3{font:20px var(--mono);letter-spacing:-.04em;margin:24px 0}
+.result{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:12px 0;border-top:1px solid var(--line);font:16px var(--mono)}
+.result b{font:500 26px var(--display);letter-spacing:-.04em}
+.result span{text-align:right;color:var(--accent)}
+.record figcaption{border-top:1px solid var(--line);padding-top:20px;letter-spacing:0;color:var(--muted)}
+.record big{display:block;font:500 62px/1.1 var(--display);letter-spacing:-.065em;color:var(--accent)}
+.record p{margin:8px 0 20px;font-size:17px}
+section{padding:68px 0 84px;border-top:1px solid var(--fg)}
+h2{font-size:clamp(42px,4.5vw,66px);margin:20px 0 44px}
+h3{font-size:32px;line-height:1.1}
+.story{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+article{border-top:1px solid var(--line);padding-top:22px}
+article h3{margin:16px 0}
+article p{font-size:17px}
+code{font-size:.88em;background:var(--wash);color:var(--accent);padding:2px 5px;letter-spacing:0}
+.more{display:inline-block;margin-top:20px}
+.sample{height:98px;display:flex;align-items:center;gap:14px;font:16px var(--mono);color:var(--accent)}
+.sample strong{font:500 46px var(--display);letter-spacing:var(--tracking)}
+.sample svg{width:100%;max-width:320px}
+.editorial .story,.roman .story{display:block}
+.editorial article,.roman article{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:4%;padding:32px 0}
+.editorial article h3,.editorial .row h3{font-size:38px}
+.editorial article p{font-size:20px}
+.roman article .number{font:italic 28px Georgia}
+.roman article>div:last-child{order:-1}
+.roman #projects{background:var(--fg);box-shadow:0 0 0 100vmax var(--fg);clip-path:inset(0 -100vmax);color:var(--bg);border:none;--line:color-mix(in srgb,var(--bg) 30%,transparent)}
+.roman #projects p,.roman #projects b,.roman #projects .more{color:var(--bg)}
+.roman #projects .tag{color:#ff896a}
+.roman.alt #projects .tag{color:#a03216}
+.roman #projects .more{border-bottom:1px solid}
+.instrument .row{grid-template-columns:1fr 1.2fr .65fr}
+.instrument .row .more{font:14px var(--mono)}
+.instrument .row:hover{background:var(--wash)}
+.editorial .row h3{font-style:italic}
+.row{display:grid;grid-template-columns:1fr 1.15fr .6fr;gap:4%;padding:30px 0;border-top:1px solid var(--line);align-items:center}
+.row .more{justify-self:end;margin:0}
+.row p{font-size:17px}
+.row b{color:var(--fg)}
+section>p{margin:-20px 0 40px}
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.reading a{border-top:1px solid var(--line);padding:22px 0}
+.reading h3{margin-top:18px}
+footer{border-top:1px solid;padding:32px 0 60px}
+dialog{width:min(94%,960px);background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:0}
+dialog::backdrop{background:#000b}
+video{display:block;width:100%;max-height:76vh}
+dialog button{padding:8px}
+@media(max-width:1050px){
+.hero,.roman .hero{gap:4%;grid-template-columns:1.1fr 1fr}
+.actions{gap:16px;font-size:14px}
+.instrument .intro{grid-template-columns:1fr 1fr}
+.engraved figcaption{font-size:10px}
+.story{gap:2%}
+}
+@media(max-width:800px){
+main,header,footer{width:90%}
+header{height:68px}
+nav{gap:14px}
+nav>.links{display:none}
+details{display:block}
+summary{list-style:none;padding:10px 0}
+summary::-webkit-details-marker{display:none}
+details .links{position:absolute;top:100%;left:0;right:0;background:var(--bg);border:1px solid var(--line);justify-content:space-around;padding:22px 0;gap:6px}
+header button{width:36px;height:36px}
+.logo,.editorial .logo{font-size:24px;gap:7px}
+.roman .logo{font-size:16px;letter-spacing:.08em}
+.logo svg{width:28px}
+.hero,.roman .hero,.instrument .intro,.story,.reading,.row,.editorial article,.roman article{display:block}
+.hero,.roman .hero,.instrument .hero{padding:38px 0 44px}
+h1,.editorial h1,.instrument h1,.roman h1{font-size:clamp(38px,11.5vw,70px);margin:18px 0;line-height:1}
+.editorial h1{font-size:clamp(41px,12.8vw,74px)}
+.roman h1{font-size:clamp(48px,14.7vw,78px)}
+.lead,.instrument .lead,.editorial .lead{font-size:17px;line-height:1.45}
+.actions{margin-top:22px;gap:16px}
+.primary{padding:14px 16px}
+.tag,.label,.bar,.number{font-size:11px}
+figure,.trace{margin-top:34px}
+.engraved{display:none}
+.editorial .engraved{display:flex;flex-direction:column-reverse}
+.engraved figcaption{padding:2px 0 10px;flex-wrap:wrap;gap:4px}
+.bar{padding:12px;gap:6px;flex-wrap:wrap}
+.trace .bar span{font-size:12px}
+.track{padding:0 10px;grid-template-columns:45px 1fr 39px;gap:6px;font-size:12px}
+.track.head{height:48px;font-size:9px;letter-spacing:0}
+.head b{font-size:12px}
+.head b span,.track .long{display:none}
+.track i{height:36px}
+.track i:after{top:11px;bottom:11px}
+.trace figcaption{padding:12px;display:grid;gap:6px;font-size:11px}
+.trace figcaption b{font-size:12px}
+.trace figcaption a{margin:0}
+.roman .record{display:flex;flex-direction:column;padding:14px 0}
+.record figcaption{order:-1;border:none;padding:0 0 14px}
+.record .bar{border-top:1px solid var(--line);padding-top:14px}
+.record .bar{padding-bottom:12px}
+.record h3{font-size:16px;margin:16px 0}
+.result{font-size:13px;padding:7px 0}
+.result b{font-size:21px}
+.record big{font-size:44px}
+.record figcaption{padding-top:12px}
+section{padding:42px 0}
+h2{margin:16px 0 32px;font-size:39px}
+article,.row,.editorial article,.roman article{padding:26px 0}
+article h3,.editorial article h3,.row h3,.editorial .row h3,.reading h3{font-size:28px;margin:10px 0 14px}
+.row .more{margin-top:12px}
+.sample{height:70px}
+.reading a{display:block}
+footer{flex-wrap:wrap;font-size:14px}
+}
+@media(max-width:360px){
+header{gap:6px}
+nav{gap:9px}
+.logo,.editorial .logo{font-size:20px}
+.roman .logo{font-size:14px}
+.logo,summary{white-space:nowrap}
+.trace .bar span,.trace .bar strong{font-size:10px}
+.engraved figcaption{letter-spacing:-.03em}
+}
+</style>
+<body id="top">
+<header>
+<a class="logo" href="#top">
+<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+<g class="classic"><circle cx="20" cy="20" r="18" stroke-width="1.5"/><path d="M11 10h9m-5 0v19h13v-5M22 10h8m-4 0v11m-4 0h8" stroke-width="2"/></g>
+<path class="standard" d="M2 10h10l9 10h17M2 20h12m-12 10h10l9-10" stroke-width="4"/>
+<path class="question" d="M4 37V19a16 16 0 0 1 32 0v18h-7V19a9 9 0 0 0-18 0v18Z" fill="currentColor"/>
+</svg>Locus Ipse</a>
+<nav aria-label="Main">
+<div class="links"><a href="https://locusipse.com/projects/">Projects</a><a href="https://locusipse.com/writing/">Writing</a><a href="https://locusipse.com/about/">About</a></div>
+<details><summary>Menu ☰</summary><div class="links"><a href="https://locusipse.com/projects/">Projects</a><a href="https://locusipse.com/writing/">Writing</a><a href="https://locusipse.com/about/">About</a></div></details>
+<button id="theme" aria-label="Switch light and dark themes" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M10 2a8 8 0 0 0 0 16Z" fill="currentColor"/></svg></button>
+</nav>
+</header>
+<main>
+<div class="hero">
+<div class="intro">
+<div>
+<div class="tag">Centurion &nbsp; / &nbsp; Colours</div>
+<h1 class="classic">Agent work you can <em>inspect, replay and verify.</em></h1>
+<h1 class="standard">Agent work you can <em>inspect, replay and verify.</em></h1>
+<h1 class="question">Did all three agents run <em>in parallel?</em></h1>
+</div>
+<div>
+<p class="lead">Centurion runs agent workflows and records each step. See which tasks overlapped, what each agent produced and when the workflow continued.</p>
+<div class="actions">
+<a class="primary" href="https://locusipse.com/writing/colours/" data-play="0">Watch the run <small>1 min 27 sec</small></a>
+<a href="https://locusipse.com/writing/centurion-overview/">How Centurion works ↗</a>
+</div>
+</div>
+</div>
+<figure class="engraved">
+<div class="art" role="img" aria-label="Engraving of a centurion leading a column beneath an eclipse"></div>
+<figcaption><b>Fig. I &nbsp; Centurion</b> <span>3 sessions · 9.525 s overlap</span></figcaption>
+</figure>
+<figure class="trace">
+<div class="bar"><span>colours-parallel @1</span><strong>✓ 3/3 collected</strong></div>
+<div class="track head"><span>Task</span><b>9.525 s<span> overlap</span></b><span>Output</span></div>
+<div class="track"><span>T-001</span><i style="--start:2%;--end:14%"></i><span>red</span></div>
+<div class="track"><span>T-004</span><i style="--start:18%;--end:5%"></i><span>green</span></div>
+<div class="track"><span>T-003</span><i style="--start:9%;--end:23%"></i><span>2</span></div>
+<figcaption><span>Schematic · not to scale</span><b>All three ran together for 9.525 s. The parent waited for all three to finish.</b><a href="https://locusipse.com/writing/colours/colours.mp4#t=42" data-play="42">Explorer ↗ 0:42</a></figcaption>
+</figure>
+<figure class="record">
+<div class="bar"><span>Explorer &nbsp; / &nbsp; Result</span><a href="https://locusipse.com/writing/colours/colours.mp4#t=72" data-play="72">01:12 ↗</a></div>
+<h3>colours-parallel @1</h3>
+<div class="result">T-001 <b>red</b><span>✓ red</span></div>
+<div class="result">T-004 <b>green</b><span>✓ green</span></div>
+<div class="result">T-003 <b>count</b><span>✓ 2</span></div>
+<figcaption><big>9.525 s</big><p>All three sessions overlapped. The parent collected each result after the last session finished.</p>Result IDs transcribed from the Colours recording. Outputs and timing from Workbench.</figcaption>
+</figure>
+</div>
+<section id="evidence">
+<div class="tag">Case study &nbsp; / &nbsp; Colours</div>
+<h2>What the files can’t tell you</h2>
+<div class="story">
+<article>
+<div><span class="number">01 / Sequential</span><h3>Order matters</h3></div>
+<p>Two Codex sessions edited <code>notes.txt</code>. The first wrote <code>red</code>. The second appended <code>blue</code>. Workbench checked the final text and confirmed that the first session ended before the second began.</p>
+<div class="sample">red <span>⟶</span> + blue</div>
+</article>
+<article>
+<div><span class="number">02 / Parallel</span><h3>Did the work overlap?</h3></div>
+<p>In a separate workflow, three sessions wrote <code>red</code>, <code>green</code> and <code>2</code> in separate directories. All three ran together for <b>9.525 seconds</b>. The parent collected one result from each after all three finished.</p>
+<div><div class="sample"><svg viewBox="0 0 320 84" role="img" aria-label="Schematic of three branches converging at the parent join">
+<rect x="74" width="98" height="84" fill="currentColor" opacity=".1"/>
+<path d="M74 0v84M172 0v84" stroke="currentColor" stroke-dasharray="3 3"/>
+<path d="M55 14h132q14 0 22 14t22 14h26M74 42h183M62 70h110q15 0 25-14t25-14" stroke="currentColor" fill="none" stroke-width="3"/>
+<circle cx="257" cy="42" r="6" fill="currentColor"/>
+<g font-size="14" fill="currentColor"><text y="19">red</text><text y="47">green</text><text y="75">2</text><text x="275" y="47">join</text></g></svg></div>
+<span class="label">Schematic · 9.525 s shared</span></div>
+</article>
+<article>
+<div><span class="number">03 / Verification</span><h3>What passed?</h3></div>
+<div><p>Correct files alone can’t prove concurrency. Workbench also checked the recorded attempts and when the parent joined the branches. All ten checks passed across both workflows.</p>
+<a class="more" href="https://locusipse.com/writing/colours/colours.mp4#t=42" data-play="42">Inspect the runs in Explorer · 0:42 ↗</a></div>
+<div class="sample"><strong>10 / 10</strong> ✓ passed</div>
+</article>
+</div>
+</section>
+<section id="projects">
+<div class="tag">Projects</div>
+<h2>What do you need to do?</h2>
+<p>Use the tools independently or bring an existing specification straight to Centurion.</p>
+<div class="row"><h3>Define acceptance checks</h3><p><b>Forma</b> helps you write a reviewed Markdown specification.</p><a class="more" href="https://locusipse.com/writing/centurion-overview/#from-specification-to-execution">Read the introduction ↗</a></div>
+<div class="row"><h3>Hand off work</h3><p><b>Planar</b> records the owner, next step and related commits so another session can pick up the work.</p><a class="more" href="https://github.com/locusipse/planar#getting-started">Get Planar ↗</a></div>
+<div class="row"><h3>Run a workflow</h3><p><b>Centurion</b> runs Lua workflows and records the outcomes of model and tool calls.</p><a class="more" href="https://locusipse.com/writing/colours/" data-play="0">Watch Colours ↗</a></div>
+<div class="row"><h3>Investigate a run</h3><p><b>Explorer</b> shows the steps and recorded activity logs.</p><a class="more" href="https://locusipse.com/writing/colours/colours.mp4#t=42" data-play="42">See the recording · 0:42 ↗</a></div>
+</section>
+<section>
+<div class="tag">Writing</div>
+<h2>Further reading</h2>
+<div class="reading">
+<a href="https://locusipse.com/writing/centurion-overview/"><span class="label">08 Dec 2026 · Overview</span><h3>What is Centurion? ↗</h3></a>
+<a href="https://locusipse.com/writing/colours/"><span class="label">08 Dec 2026 · Demo</span><h3>Ordered and parallel execution in Colours ↗</h3></a>
+</div>
+</section>
+</main>
+<footer><a href="#top">Locus Ipse ↑</a><div class="links"><a href="https://locusipse.com/about/">About</a><a href="https://github.com/locusipse">GitHub ↗</a></div></footer>
+<dialog aria-label="Colours recording">
+<div class="bar"><a href="https://locusipse.com/writing/colours/">Colours · Read the article ↗</a><button>Close ×</button></div>
+<video controls playsinline preload="none" poster="../content/writing/colours/poster.jpg" src="../content/writing/colours/colours.mp4">
+<track default kind="captions" srclang="en" label="English" src="../content/writing/colours/captions.vtt">
+</video>
+</dialog>
+<script>
+const modal = document.querySelector('dialog')
+const video = modal.querySelector('video')
+const theme = document.querySelector('#theme')
+theme.onclick = () => theme.setAttribute('aria-pressed',document.documentElement.classList.toggle('alt'))
+document.querySelectorAll('[data-play]').forEach(link => {
+  link.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return
+    event.preventDefault()
+    modal.showModal()
+    if (parent !== window) parent.postMessage({playing:true},"*")
+    video.currentTime = Number(link.dataset.play)
+    video.play().catch(() => {})
+  }
+})
+modal.querySelector('button').onclick = () => modal.close()
+modal.onclose = () => video.pause()
+if (parent !== window) new ResizeObserver(() => {
+  parent.postMessage({height:document.body.offsetHeight,width:document.body.scrollWidth}, "*")
+}).observe(document.body)
+</script>
+</body>
+</html>

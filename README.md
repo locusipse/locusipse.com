@@ -1,18 +1,16 @@
 # locusipse.com
 
 The source of the Locus Ipse public website: a landing page, project pages
-for Centurion and Planar, a blog and an about page. It is built with
+for Centurion, Planar and Forma, a blog and an about page. It is built with
 [Hugo](https://gohugo.io) alone, with no theme dependency, and published to
 GitHub Pages on every push to `main`.
 
 ## Status
 
-Status (2026-12-09): the landing page, the Centurion and Planar project
-pages, the about page, the dark and light themes and the RSS feeds are
-built and deployed. The blog holds two real posts, "What is Centurion?" and
-the Colours demonstration with its video; the six others are lorem ipsum
-placeholders. The `demo-video` shortcode reads only a file named
-`colours.mp4`.
+The Projects index presents Centurion, Planar and Forma.
+The editorial homepage follows the Colours demonstration. The Centurion
+page explains execution and replay. Writing includes "What is Centurion?"
+and the captioned Colours video. The six sample posts are drafts.
 
 ## Getting started
 
@@ -39,9 +37,9 @@ Run `make` on its own to list every task:
 | Path | What it is |
 | --- | --- |
 | `content/_index.md` | Landing page headline and intro |
-| `content/projects/*.md` | One file per project; the card on the landing page and the project page both come from it |
+| `content/projects/*.md` | One file per project; the card on the projects index and the project page both come from it |
 | `content/writing/` | Blog posts. Six of them are lorem ipsum stubs |
-| `content/about.md` | About page rows |
+| `content/about.md` | About introduction and essay |
 | `hugo.toml` | Site title, GitHub link, motto and creed |
 | `layouts/` | Templates |
 | `assets/css/main.css` | All styling, including the dark and light themes |
@@ -53,6 +51,8 @@ Run `make` on its own to list every task:
 
 | Document | What it covers |
 |---|---|
+| [Writing guide](docs/writing-guide.md) | Technical voice, worked examples, evidence and editorial review |
+| [Editorial style guide](docs/style-guide.md) | Typography, page composition, engraving scale and revision history |
 | [Spec](docs/spec.md) | What the site does: pages, routes, front-matter fields, themes, publishing |
 | [Architecture](docs/architecture.md) | How it is built: templates, styling, the artwork pipeline, build and deploy |
 | [Decisions](docs/adr/README.md) | Why choices were made |

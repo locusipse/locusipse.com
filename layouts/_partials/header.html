@@ -1,11 +1,16 @@
-{{- $section := .Section -}}
-<header class="site-header">
-  <a class="wordmark" href="{{ "/" | relURL }}">LOCUS·IPSE</a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="{{ "/" | relURL }}#projects"{{ if eq $section "projects" }} aria-current="true"{{ end }}>Projects</a>
-    <a href="{{ "/writing/" | relURL }}"{{ if eq $section "writing" }} aria-current="true"{{ end }}>Writing</a>
-    <a href="{{ "/about/" | relURL }}"{{ if eq .RelPermalink ("/about/" | relURL) }} aria-current="page"{{ end }}>About</a>
-    <a href="{{ site.Params.github }}">GitHub</a>
-    <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
+{{ $links := slice (slice "Projects" "/projects/") (slice "Writing" "/writing/") (slice "About" "/about/") (slice "GitHub ↗" site.Params.github) }}
+<header>
+  <a class="brand" href="/">
+    <svg width="43" height="43" viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="24" cy="24" r="22"/><circle cx="24" cy="24" r="19.5" stroke-width=".6"/>
+      <path d="M11 13h13m-7 0v22h16v-6m-9-16h12m-6 0v14m-5 0h10" stroke-width="1.6"/>
+      <path d="M19 13v21m13-21v14M9 24h4m23 0h4"/>
+    </svg>Locus Ipse
+  </a>
+  <nav aria-label="Main">
+    {{ $items := partial "links.html" (dict "page" . "links" $links) }}
+    <div class="links">{{ $items }}</div>
+    <details><summary>Menu ☰</summary><div class="links">{{ $items }}</div></details>
+    <button data-theme-toggle hidden></button>
   </nav>
 </header>

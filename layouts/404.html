@@ -1,7 +1,11 @@
 {{ define "main" }}
-<section class="page-head bottom-space">
-  <div class="kicker accent">404 — Locus non inventus</div>
-  <h1 class="display">Not here.</h1>
-  <p class="lede">That page does not exist. <a class="inline" href="{{ "/" | relURL }}">Back to the front page</a>.</p>
+<section class="opening project lost">
+  <div>
+    <div class="kicker">404 &nbsp; / &nbsp; Locus non inventus</div>
+    <h1>Not <em>here.</em></h1>
+    <p class="lede">There is no page at this address.</p>
+    <div class="actions"><a class="btn" href="/">Front page</a><a href="/writing/">Technical notes →</a></div>
+  </div>
+  {{ partial "plate.html" (dict "name" "milestone" "alt" "A snail sits on a broken milestone where a Roman road forks.") }}
 </section>
 {{ end }}

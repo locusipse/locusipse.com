@@ -1,28 +1,35 @@
 ---
 title: "Centurion"
+number: I
+task: Workflow execution
+plateNumber: II
+chapter: "Execution and *replay*"
+plate: "road"
+plateTitle: "The aqueduct"
+plateAlt: "A Roman aqueduct spans a river valley. A distant column of soldiers follows the road at lower right."
 weight: 1
-kicker: "01 · Harness"
-description: "A harness for building, running and measuring agent loops, on top of a durable workflow engine."
-summary: "A harness for agents, built on an embedded workflow engine. Workflows are written in Lua, every step lands in an event history, and a model call can be replayed like any other step."
-chips: ["durable workflows", "Lua", "replay"]
-license: "MIT"
-builtWith: "C++, Lua, SQLite"
-flowStep: 3
-art: "centurion"
+demo: colours
+caseStudy: "/writing/colours/"
+caseLabel: "Watch the Colours experiment"
+firstLink: Execution history
+description: "Centurion runs agent workflows written in Lua. Each call to a model or tool produces a record of the operation and its outcome. The engine can use those outcomes to replay the decisions made during the run."
+summary: "Centurion runs agent workflows and records the results of model and tool calls. During replay the engine supplies the recorded results to the workflow."
+steps:
+  - number: I
+    title: Definition
+    text: "A specification describes the intended result. The workflow expresses the dependencies between operations in Lua. For example, two reviewers can examine the same revision independently once its author has finished."
+  - number: II
+    title: Execution
+    text: "Centurion Engine schedules the operations and stores their history in SQLite. A call to a model or tool is an *activity*. A single activity may require several attempts."
+    note: "The history distinguishes a failed attempt from the subsequent attempt that supplied the result."
+  - number: III
+    title: Inspection
+    text: "Centurion Explorer associates a step with its attempts, outputs and available recordings. Product Workbench evaluates the run against a set of checks, some of which concern the files and others the history of their production."
+  - number: IV
+    title: Replay
+    text: "During replay, the engine returns recorded activity results to the workflow. The engine checks whether the workflow makes the same decisions when presented with those results. The model receives no further request."
+    note: "Measuring variation between model responses requires fresh executions."
 artAlt: "Engraving of a Roman centurion striding forward with spear and shield under an eclipsed sun, legionaries and a standard reading LEG LUNAE behind him."
-features:
-  - title: "Loops as workflows"
-    text: "An agent loop is a workflow written in Lua. Each model call and tool call is a step the engine schedules and records."
-  - title: "Everything in the history"
-    text: "Every step lands in an event history, so a run can be inspected afterwards and replayed, model calls included."
-  - title: "Evals that outlive models"
-    text: "Modular evals rerun unchanged when the model changes, so you can measure what a new model or a new loop design did."
-  - title: "Swappable model backends"
-    text: "One thin message format with an adapter per provider, so the model behind a loop can change without the loop changing."
-footnote: "Underneath sits Centurion Engine, the workflow engine on its own: small enough to embed in other applications."
-try: "[INSTALL AND FIRST-RUN COMMANDS]"
 ---
 
-Most agent loops are prompts and glue code that nobody can run the same way twice. Centurion treats a loop as a workflow: explicit steps, a recorded history, and results you can measure.
-
-When the model changes, or you want to try a different loop design, you run it again and compare the two. The building blocks are there for a person or an agent to assemble.
+In the parallel workflow in [Colours]({{< relref "/writing/colours" >}}), three Codex sessions wrote to separate directories. The history establishes two independent facts about the run. The sessions overlapped, and the parent waited for the last result.

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Duis aute irure dolor in reprehenderit"
 date: 2026-11-22
 description: "In voluptate velit esse cillum dolore eu fugiat nulla pariatur, excepteur sint occaecat."

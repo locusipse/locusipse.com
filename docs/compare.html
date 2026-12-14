@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locus Ipse · Homepage studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dcdeda;color:#191b1b;font:14px system-ui}
+header,div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:1;justify-content:space-between;background:white;padding:12px 2%;box-shadow:0 1px 5px #0001}
+button,select{font:inherit;padding:9px 12px;border-radius:6px;border:1px solid #ccc;background:white;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#202423;color:white;border-color:#202423}
+main{margin:18px auto;box-shadow:0 5px 18px #0001}
+iframe{border:none;display:block;transform-origin:0 0}
+@media(max-width:650px){header{font-size:12px}button,select{padding:7px}header strong{display:none}}
+</style>
+<header>
+<strong>Locus Ipse &nbsp; / &nbsp; Homepage studies</strong>
+<select aria-label="Direction">
+<option value="editorial">01 &nbsp; Classical editorial</option>
+<option value="instrument">02 &nbsp; Engineering instrument</option>
+<option value="roman">03 &nbsp; Contemporary Roman</option>
+</select>
+<div><button data-width="1440">Desktop 1440</button><button data-width="390">Mobile 390</button><button data-width="320">320</button></div>
+<div><button data-view="first">First screen</button><button data-view="full">Full page</button><button data-view="fit">Fit page</button></div>
+</header>
+<main><iframe title="Homepage preview"></iframe></main>
+<script>
+const frame = document.querySelector('iframe')
+const menu = document.querySelector('select')
+const params = new URLSearchParams(location.search)
+let width = Number(params.get('width')) || (innerWidth < 680 ? 390 : 1440)
+let view = params.get('view') || 'first'
+let height = 900
+menu.value = params.get('design') || 'editorial'
+function size() {
+  const h = view === 'first' ? (width === 1440 ? 900 : 844) : height
+  const scale = Math.min(1,(innerWidth-12)/width,view === 'full' ? 1 : (innerHeight-document.querySelector('header').offsetHeight-36)/h)
+  frame.width = width
+  frame.height = h
+  frame.style.transform = 'scale('+scale+')'
+  frame.parentElement.style.cssText = 'width:'+width*scale+'px;height:'+h*scale+'px;overflow:hidden'
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.width === String(width) || b.dataset.view === view))
+}
+function show() {
+  window.scrollTo(0,0)
+  size()
+  frame.src = 'homepage.html?' + menu.value
+}
+window.addEventListener('message',event=>{
+  if(event.source === frame.contentWindow && event.data.playing) frame.scrollIntoView({block:"center"})
+  if(event.source === frame.contentWindow && event.data.height){
+    height = event.data.height
+    size()
+  }
+})
+menu.onchange = show
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if (b.dataset.width) width = Number(b.dataset.width)
+  else view = b.dataset.view
+  show()
+})
+window.onresize = size
+show()
+</script>
+</html>

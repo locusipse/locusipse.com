@@ -1,15 +1,33 @@
 {{ define "main" }}
 {{ $no := 0 }}
 {{ range $i, $p := .CurrentSection.RegularPages.ByDate }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $no = add $i 1 }}{{ end }}{{ end }}
-<article class="article">
-  <a class="back kicker" href="{{ .CurrentSection.RelPermalink }}">← All writing</a>
-  <div class="kicker accent">NOTE {{ printf "%02d" $no }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ range .GetTerms "tags" }} · <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>
-  <h1 class="display article-title">{{ .Title }}</h1>
-  {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
-  <div class="prose">{{ .Content }}</div>
-  <nav class="post-nav" aria-label="More posts">
-    <a href="{{ .CurrentSection.RelPermalink }}">← All writing</a>
-    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">Next: {{ .Title }} →</a>{{ end }}
-  </nav>
+<article>
+  <div class="opening essay">
+    <div>
+      <a class="kicker" href="/writing/">Writing &nbsp; / &nbsp; Note {{ printf "%02d" $no }}</a>
+      <h1>{{ .Title }}</h1>
+      <p class="lede">{{ .Description }}</p>
+      {{ partial "post-byline.html" (dict "page" . "duration" (printf "%d min read" .ReadingTime)) }}
+    </div>
+    {{ partial "plate.html" (dict "name" "ledger" "alt" "An open ledger beside a quill and inkwell.") }}
+  </div>
+  <div class="reading">
+    <aside>
+      {{ if .Fragments.Headings }}
+      <details class="contents" open>
+        <summary class="kicker">In this note</summary>
+        {{ .TableOfContents }}
+      </details>
+      <script>if (matchMedia('(max-width:800px)').matches) document.querySelector('.contents').open = false</script>
+      {{ end }}
+      <a class="related" href="/projects/centurion/">Centurion →</a>
+    </aside>
+    <div class="prose">{{ .Content }}
+      <nav class="post-nav" aria-label="More posts">
+        <a href="/writing/">← All writing</a>
+        {{ with .NextInSection | default .PrevInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+      </nav>
+    </div>
+  </div>
 </article>
 {{ end }}

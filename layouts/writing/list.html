@@ -1,12 +1,23 @@
 {{ define "main" }}
-{{ $posts := .RegularPages.ByDate.Reverse }}
-{{ $total := len $posts }}
-<section class="page-head">
-  {{ with .Params.kicker }}<div class="kicker accent">{{ . }}</div>{{ end }}
-  <h1 class="display">{{ .Title }}</h1>
-  {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+<section class="opening project">
+  <div>
+    <div class="kicker">{{ .Params.kicker }}</div>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+    <div class="actions">
+      <a href="#notes">Index of notes ↓</a>
+      {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS feed ↗</a>{{ end }}
+    </div>
+  </div>
+  <figure>
+    {{ partial "plate.html" (dict "name" "scriptorium" "alt" "Two scribes copy manuscripts in a sunlit room lined with scrolls.") }}
+    <figcaption><i>Plate VI. &nbsp; The scriptorium</i><span>Writing</span></figcaption>
+  </figure>
 </section>
-<section class="post-list bottom-space" aria-label="All posts">
-  {{ range $i, $p := $posts }}{{ partial "post-row.html" (dict "page" $p "no" (sub $total $i) "blurb" true) }}{{ end }}
+<section class="chapter" id="notes" aria-label="All posts">
+  <div class="kicker">Index</div>
+  <h2>Technical <em>notes</em></h2>
+  {{ $posts := .RegularPages.ByDate.Reverse }}
+  {{ range $i, $p := $posts }}{{ partial "post-row.html" (dict "page" $p "no" (sub (len $posts) $i) "blurb" true) }}{{ end }}
 </section>
 {{ end }}

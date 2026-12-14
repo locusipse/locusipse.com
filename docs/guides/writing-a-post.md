@@ -3,6 +3,8 @@
 How to add a post to `content/writing/`. What the site does with posts
 (numbering, lists, drafts) is in [the spec](../spec.md#writing).
 
+Follow the [writing guide](../writing-guide.md) when drafting the title, description and body.
+
 ## A plain post
 
 Add a Markdown file to `content/writing/`:
@@ -11,7 +13,7 @@ Add a Markdown file to `content/writing/`:
 ---
 title: "Post title"
 date: 2026-12-05
-description: "One line shown under the title and in the post list."
+description: "An account of the subject shown under the title and in the post list."
 ---
 
 Post body.
@@ -27,11 +29,15 @@ feed is generated at `/index.xml`.
 
 For a filmed demonstration, use a Hugo page bundle at
 `content/writing/<slug>/index.md`. The existing `demo-video` shortcode takes
-an accessible title and reads `colours.mp4`, `poster.jpg` and
-`captions.vtt` beside the article. See the
-[Colours post](../../content/writing/colours/index.md) for the embed, direct
-video link and narration credit. The current shortcode fixes the MP4
-filename to `colours.mp4`. Preview with `make drafts` before publishing.
+an accessible title and reads the bundle’s single MP4, `poster.jpg` and
+`captions.vtt` beside the article. The
+[Colours post](../../content/writing/colours/index.md) uses a dedicated
+[case study template](../../layouts/writing/colours.html) to place the
+player beside its chapter links. Keep the narration credit in the post.
+Use the shortcode only when the template does not already embed a player.
+The [Forma post](../../content/writing/forma/index.md) uses its own
+[template](../../layouts/writing/forma.html) with chapter links and a table
+of contents. Preview with `make drafts` before publishing.
 
 ## Tags
 

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Lorem ipsum dolor sit amet"
 date: 2026-12-05
 description: "Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."

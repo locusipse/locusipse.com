@@ -1,41 +1,57 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="kicker accent">{{ .Params.kicker }}</div>
-  <h1 class="display hero-title">{{ .Params.headline }}</h1>
-  <p class="lede">{{ .Params.lede }}</p>
-  <div class="actions">
-    <a class="btn btn-primary" href="#projects">See the projects</a>
-    <a class="btn" href="{{ "/writing/" | relURL }}">Read the notes</a>
+<p class="publisher">Locus Ipse develops software for <a href="/projects/forma/">specification</a>, <a href="/projects/planar/">work tracking</a> and <a href="/projects/centurion/">workflow execution</a>.</p>
+<section class="opening front">
+  <div>
+    <h1>{{ .Params.headline }}</h1>
+    <p class="subtitle">{{ .Params.subtitle }}</p>
+    <p class="lede">{{ .Params.lede }}</p>
+    <p class="finding">In the <a href="#colours">Colours experiment</a>, three sessions ran concurrently for <strong>9.525 seconds</strong>.</p>
+    <div class="actions"><a class="btn" href="/projects/centurion/">Centurion project →</a>{{ partial "watch.html" . }}</div>
   </div>
+  <figure>
+    {{ partial "plate.html" (dict "name" .Params.plate "alt" (site.GetPage "/projects/centurion").Params.artAlt) }}
+    <figcaption><i>Plate I. &nbsp; Centurion</i><span>Legio Lunae</span></figcaption>
+  </figure>
 </section>
-
-{{ with site.GetPage "/projects" }}
-<section id="projects" class="section">
-  <div class="section-head">
-    <h2>{{ .Title }}</h2>
-    <div class="kicker">{{ .Params.kicker }}</div>
+<section class="chapter" id="colours">
+  <a class="kicker" href="/writing/colours/">Case study &nbsp; / &nbsp; Colours</a>
+  <h2>Order and <em>concurrency</em></h2>
+  <p class="intro">Three files can have identical contents whether their authors worked in sequence or at the same time. The Colours experiment examines the files alongside the record of their production.</p>
+  <div class="entry">
+    <h3><i>I.</i> Sequential edits</h3>
+    <p>Two Codex sessions edited <code>notes.txt</code>. The first wrote <code>red</code> and the second appended <code>blue</code>. Product Workbench, the program that evaluates the run, checked the file and established that the first session ended before the second began.</p>
+    <aside><strong>red → red + blue</strong>One file, two edits</aside>
   </div>
-  <div class="cards">
-    {{ range .RegularPages.ByWeight }}{{ partial "project-card.html" . }}{{ end }}
+  <div class="entry overlap">
+    <h3><i>II.</i> Shared interval</h3>
+    <p>In a separate workflow, three sessions wrote <code>red</code>, <code>green</code> and <code>2</code> in separate directories. The interval from the latest start to the earliest finish lasted <b>9.525 seconds</b>. Throughout that interval all three were running.</p>
+    <aside>{{ partial "join.html" . }}Shared interval · Schematic</aside>
   </div>
+  <div class="entry">
+    <h3><i>III.</i> Collection of results</h3>
+    <p>The parent workflow had to wait for all three branches. Workbench compared the point at which the parent collected their results, called the <em>join</em>, with the recorded completion of each branch. All three had finished.</p>
+    <aside><strong>10 of 10</strong>Checks passed across both workflows</aside>
+  </div>
+  <div class="actions"><a href="/writing/colours/">Account of the experiment →</a>{{ partial "recording-link.html" . }}</div>
 </section>
-{{ end }}
-
-{{ with site.GetPage "/writing" }}
-{{ $posts := .RegularPages.ByDate.Reverse }}
-{{ $total := len $posts }}
-<section id="writing" class="section">
-  <div class="section-head">
-    <h2>{{ .Title }}</h2>
-    <div class="kicker">{{ .Params.kicker }}</div>
-  </div>
-  <p class="section-intro">{{ $.Params.writingIntro }}</p>
-  {{ if $posts }}
-  <div class="post-list">
-    {{ range $i, $p := first 3 $posts }}{{ partial "post-row.html" (dict "page" $p "no" (sub $total $i)) }}{{ end }}
-  </div>
-  <a class="more" href="{{ .RelPermalink }}">All writing →</a>
+<section class="chapter" id="projects">
+  <div class="kicker">Locus Ipse</div>
+  <h2>Projects</h2>
+  <p class="intro">The three projects can be used independently. A workflow author may begin with an existing specification, irrespective of where it was written.</p>
+  {{ range slice "forma" "planar" "centurion" }}
+    {{ with site.GetPage (printf "/projects/%s" .) }}
+    <div class="entry"><h3>{{ .Params.task }}</h3><p>{{ .RawSummary }}</p><a href="{{ .RelPermalink }}">{{ .Title }} →</a></div>
+    {{ end }}
+  {{ end }}
+  <div class="entry"><h3>Run inspection</h3><p>Centurion Explorer relates each workflow step to its attempts, recorded activity and available session recordings.</p><a href="/writing/colours/#recording">Earlier Explorer interface →</a></div>
+</section>
+<section class="chapter">
+  <a class="kicker" href="/writing/">Writing</a>
+  <h2>Technical <em>notes</em></h2>
+  {{ with site.GetPage "/writing" }}
+    {{ $posts := .RegularPages.ByDate.Reverse }}
+    {{ range $i, $p := first 2 $posts }}{{ partial "post-row.html" (dict "page" $p "no" (sub (len $posts) $i)) }}{{ end }}
   {{ end }}
 </section>
-{{ end }}
+{{ partial "player.html" . }}
 {{ end }}

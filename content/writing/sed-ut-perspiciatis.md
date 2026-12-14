@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Sed ut perspiciatis unde omnis"
 date: 2026-11-08
 description: "Iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam."

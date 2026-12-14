@@ -1,87 +1,55 @@
 {{ define "main" }}
-{{ $ink := "" }}{{ $paper := "" }}{{ $ratio := "1 / 1" }}
-{{ with .Params.art }}
-  {{ with resources.Get (printf "images/%s-ink.webp" .) }}{{ $ink = (. | fingerprint).RelPermalink }}{{ $ratio = printf "%d / %d" .Width .Height }}{{ end }}
-  {{ with resources.Get (printf "images/%s-paper.webp" .) }}{{ $paper = (. | fingerprint).RelPermalink }}{{ end }}
-{{ end }}
-<section class="page-head{{ if $ink }} has-art{{ end }}">
-  <div class="page-head-text">
-    <div class="kicker accent">{{ .Params.kicker }}</div>
-    <h1 class="display project-title">{{ .Title }}</h1>
-    <p class="lede lede-large">{{ .Description }}</p>
+<section class="opening project">
+  <div>
+    <a class="kicker" href="/projects/">Projects &nbsp; / &nbsp; {{ .Params.number }}</a>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
     <div class="actions">
-      {{ with .Params.github }}<a class="btn btn-primary" href="{{ . }}">View on GitHub</a>{{ end }}
-      {{ with .Params.try }}<a class="btn" href="#try">Try it</a>{{ end }}
+      {{ if .Params.github }}<a class="btn" href="{{ .Params.github }}">{{ .Title }} on GitHub ↗</a>{{ else }}<a class="btn" href="{{ .Params.caseStudy }}">{{ .Params.caseLabel }} →</a>{{ end }}
+      <a href="#example">{{ .Params.firstLink }} ↓</a>
     </div>
   </div>
-  {{ if and $ink $paper }}
-  <div class="engraving" role="img" aria-label="{{ .Params.artAlt }}" style="aspect-ratio: {{ $ratio | safeCSS }}">
-    <span class="engraving-ink" style="--art: url('{{ $ink }}')"></span>
-    <span class="engraving-paper" style="--art: url('{{ $paper }}')"></span>
+  <figure>
+    {{ partial "plate.html" (dict "name" .Params.plate "alt" .Params.plateAlt) }}
+    <figcaption><i>Plate {{ .Params.plateNumber }}. &nbsp; {{ .Params.plateTitle }}</i><span>{{ .Title }}</span></figcaption>
+  </figure>
+</section>
+{{ if .Params.shapes }}
+  {{ partial "revision.html" . }}
+{{ else if eq .Params.demo "colours" }}
+  {{ partial "history.html" . }}
+{{ else if eq .File.ContentBaseName "planar" }}
+  {{ partial "handoff.html" . }}
+{{ else }}
+  <section class="chapter" id="example">{{ .Content }}</section>
+{{ end }}
+<section class="chapter process">
+  <div class="kicker">{{ .Title }}</div>
+  <h2>{{ .Params.chapter | markdownify }}</h2>
+  {{ range .Params.steps }}
+  <div class="entry{{ if not .note }} unannotated{{ end }}" id="{{ .title | anchorize }}">
+    <h3><i>{{ .number }}.</i> {{ .title }}</h3>
+    <p>{{ $.RenderString .text }}</p>
+    {{ with .note }}<aside>{{ . }}</aside>{{ end }}
   </div>
   {{ end }}
 </section>
-
-<dl class="facts">
-  {{ with .Params.license }}<div><dt class="kicker">License</dt><dd>{{ . }}</dd></div>{{ end }}
-  {{ with .Params.builtWith }}<div><dt class="kicker">Built with</dt><dd>{{ . }}</dd></div>{{ end }}
-</dl>
-
-{{ with .Content }}
-<section class="idea">
-  <h2 class="kicker row-label">The idea</h2>
-  <div class="idea-text">{{ . }}</div>
-</section>
-{{ end }}
-
-{{ with .Params.features }}
-<section class="section no-rule">
-  <h2>What it does</h2>
-  <div class="cards">
-    {{ range . }}
-    <div class="card feature">
-      <h3>{{ .title }}</h3>
-      <p>{{ .text }}</p>
-    </div>
-    {{ end }}
-  </div>
-  {{ with $.Params.footnote }}<p class="footnote">{{ . | markdownify }}</p>{{ end }}
-</section>
-{{ end }}
-
-{{ $step := .Params.flowStep }}
-{{ $planar := site.GetPage "/projects/planar" }}
-{{ $centurion := site.GetPage "/projects/centurion" }}
-<section class="section">
-  <h2>Where it sits</h2>
-  <ol class="flow">
-    <li{{ if eq $step 1 }} class="here"{{ end }}>
-      <span class="kicker">1 · Spec</span>
-      <span>You write the spec with your own agent. {{ if and $planar (ne $step 1) }}<a class="inline" href="{{ $planar.RelPermalink }}">Planar</a>{{ else }}Planar{{ end }} gives it a shape and checks the bundle.</span>
-    </li>
-    <li{{ if eq $step 2 }} class="here"{{ end }}>
-      <span class="kicker">2 · Loop</span>
-      <span>Your agent designs a loop for that spec and bundles what the loop needs.</span>
-    </li>
-    <li{{ if eq $step 3 }} class="here"{{ end }}>
-      <span class="kicker">3 · Run</span>
-      <span>The loop is submitted to {{ if and $centurion (ne $step 3) }}<a class="inline" href="{{ $centurion.RelPermalink }}">Centurion</a>{{ else }}Centurion{{ end }} and runs there, recorded step by step.</span>
-    </li>
-  </ol>
-</section>
-
-{{ with .Params.try }}
-<section id="try" class="section">
-  <h2>Try it</h2>
-  <pre><code>{{ . }}</code></pre>
-</section>
-{{ end }}
-
-{{ $others := where .CurrentSection.RegularPages.ByWeight "RelPermalink" "ne" .RelPermalink }}
-{{ with index $others 0 }}
-<a class="next-project" href="{{ .RelPermalink }}">
-  <span class="kicker">Next project</span>
-  <span class="display">{{ .Title }} →</span>
-</a>
+{{ if .Params.shapes }}
+  {{ partial "forma.html" . }}
+{{ else if eq .Params.demo "colours" }}
+  <section class="chapter first-run" id="first-run">
+    <div class="kicker">Further reading</div>
+    <h2>What happens during <em>replay</em>?</h2>
+    <p>When the workflow runs again, which results come from the history? Follow a model call through execution and replay.</p>
+    <div class="actions"><a href="/writing/centurion-overview/">Execution and replay in Centurion →</a></div>
+  </section>
+  {{ partial "player.html" . }}
+{{ else if eq .File.ContentBaseName "planar" }}
+  <section class="chapter first-run" id="first-run">
+    <div class="kicker">Command line</div>
+    <h2>Opening a <em>ledger</em></h2>
+    {{ .Content }}
+    <div class="actions"><a href="{{ .Params.github }}#getting-started">Installation and verification ↗</a></div>
+  </section>
 {{ end }}
 {{ end }}

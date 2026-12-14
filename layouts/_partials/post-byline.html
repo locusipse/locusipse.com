@@ -1,0 +1,5 @@
+<div class="byline">
+  <time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format "2 January 2006" }}</time>
+  · {{ .duration }}
+  {{ range .page.GetTerms "tags" }} · <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+</div>

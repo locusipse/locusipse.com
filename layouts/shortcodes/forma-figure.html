@@ -1,0 +1,5 @@
+{{/* Publish the player's relative imports only when the article is built. */}}
+{{ range resources.Match "forma/**" }}{{ $url := .RelPermalink }}{{ end }}
+{{ $player := resources.Get "forma/figures/index.html" }}
+<iframe class="forma-figure" id="{{ .Get 0 }}" title="{{ .Get 1 }}" src="{{ strings.TrimSuffix "index.html" $player.RelPermalink }}?figure={{ .Get 0 }}" height="500" hidden></iframe>
+<noscript><p>{{ .Get 2 }}</p></noscript>

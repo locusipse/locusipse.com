@@ -1,0 +1,8 @@
+<dialog aria-label="Colours demonstration">
+  <form method="dialog"><a href="/writing/colours/">Written account →</a><button>Close ×</button></form>
+  <p class="footage">Colours · Earlier Explorer interface</p>
+  <video controls playsinline preload="none" poster="/writing/colours/poster.jpg" src="/writing/colours/colours.mp4">
+    <track default kind="captions" srclang="en" label="English" src="/writing/colours/captions.vtt">
+  </video>
+</dialog>
+{{ with resources.Get "js/player.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
