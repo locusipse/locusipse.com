@@ -1,0 +1,93 @@
+WEBVTT
+
+00:00.480 --> 00:01.630
+Add an undo button.
+
+00:01.630 --> 00:04.800
+That sounds simple, until you ask what happens
+to the clock.
+
+00:05.600 --> 00:09.680
+Let's take that request all the way from a
+specification to a working game loop.
+
+00:11.160 --> 00:13.785
+In Switchyard, move right, then pause.
+
+00:13.785 --> 00:17.240
+Undo should put us back on square three,
+running.
+
+00:19.480 --> 00:21.174
+We steer the rule in Forma.
+
+00:21.174 --> 00:25.000
+Restore position and pause state, but let the
+clock advance.
+
+00:27.800 --> 00:30.579
+The generated specification gives us a test.
+
+00:30.579 --> 00:33.801
+After undo, the last snapshot must say tick
+three.
+
+00:36.120 --> 00:38.313
+In Planar, the author claims one item.
+
+00:38.313 --> 00:42.121
+We want to check the pause example before
+handing off the change.
+
+00:44.440 --> 00:47.192
+Our first implementation saves the clock as
+well.
+
+00:47.192 --> 00:49.720
+Centurion runs twelve checks, and five fail.
+
+00:52.760 --> 00:54.633
+Look at the last two snapshots.
+
+00:54.633 --> 00:58.440
+The train starts running again, but the clock
+reads two twice.
+
+01:01.080 --> 01:03.332
+We remove the clock from the checkpoint.
+
+01:03.332 --> 01:05.640
+Only position and pause state come back.
+
+01:09.400 --> 01:11.931
+The author links the commit and releases the
+item.
+
+01:11.931 --> 01:14.360
+The reviewer gets the exact sequence to
+repeat.
+
+01:17.720 --> 01:19.633
+Now try the compiled game loop.
+
+01:19.633 --> 01:22.841
+Move right to square three, then pause on tick
+two.
+
+01:26.040 --> 01:27.190
+Press undo.
+
+01:27.190 --> 01:31.560
+The train is running again, still on square
+three. The clock advances to three.
+
+01:34.360 --> 01:39.000
+Press undo again. We've used up the
+checkpoint, so only the clock changes.
+
+01:42.680 --> 01:45.044
+The reviewer runs all twelve checks again.
+
+01:45.044 --> 01:47.801
+All pass, and Planar records the successful
+run.

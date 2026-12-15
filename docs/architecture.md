@@ -198,3 +198,8 @@ The tick-order case study pairs the recorded C traces with a browser model.
 The article iframe accepts short command logs locally and runs both policies
 from the same starting position. Presentation and recording modes hide the
 input field and follow the twelve recorded steps.
+
+The Undo case study embeds the Studio figure from `assets/undo-tick/`.
+Its game loads the adjacent `undo.wasm` on the same origin. Copy the figure,
+receipt script, module and shared styles and playback scripts together after
+Studio's `make undo-web` compares the twelve native and browser traces.
