@@ -202,3 +202,16 @@ after rewinding replaces the suffix. Undo and redo keep up to 64 edits in
 memory. The KDL and spec views show recorded cases from the two policies.
 Presentation and recording modes hide the playground and retain the twelve
 recorded steps.
+
+The Undo case study embeds the Studio figure from `assets/undo-tick/`.
+Its game loads the adjacent `undo.wasm` on the same origin. Copy the figure,
+receipt script, module and shared styles and playback scripts together after
+Studio's `make undo-web` compares the twelve native and browser traces.
+
+### Workflow replay
+
+The workflow-replay case study combines the recorded timeline with a
+read-only capture of Centurion Explorer in the film. The figure reads
+three local extracts. It shows command intervals and child completion
+times separately. Selecting a run or scrubbing its history never submits
+a workflow. The public page needs no Explorer service.

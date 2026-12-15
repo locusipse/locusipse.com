@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00.480 --> 00:04.080
+One check failed. The workflow succeeded. How
+can both be true?
+
+00:04.880 --> 00:09.360
+Let's follow that check through Centurion,
+then open the recorded history in Explorer.
+
+00:10.840 --> 00:12.604
+Our game loop has six tests.
+
+00:12.604 --> 00:15.880
+Centurion divides them among three child
+workflows.
+
+00:18.940 --> 00:20.060
+Follow the bars.
+
+00:20.060 --> 00:23.800
+For a hundred and three milliseconds, all
+three checks are in flight.
+
+00:27.040 --> 00:30.218
+We deliberately make the pause fixture
+unavailable.
+
+00:30.218 --> 00:32.960
+The command returns exit code seventy five.
+
+00:35.140 --> 00:37.217
+The pause workflow tries once more.
+
+00:37.217 --> 00:40.660
+This time it passes. Neither of the other
+checks repeats.
+
+00:43.240 --> 00:48.040
+Here in Centurion Explorer, open event five.
+It says the activity completed.
+
+00:51.340 --> 00:52.390
+Look at the result.
+
+00:52.390 --> 00:55.980
+The command returned seventy five, and the
+passed flag is false.
+
+00:59.440 --> 01:00.736
+Now open event eight.
+
+01:00.736 --> 01:04.561
+The second command returns zero, and the
+passed flag is true.
+
+01:07.540 --> 01:12.580
+Back on the timeline, the parent waits for all
+three children before collecting their
+results.
+
+01:15.640 --> 01:18.689
+What if both attempts fail? The parent fails
+too.
+
+01:18.689 --> 01:21.240
+We recorded that case in a separate run.
+
+01:23.740 --> 01:28.052
+Replay checks whether the workflow makes the
+same decisions from its history.
+
+01:28.052 --> 01:30.460
+Even that failed run replays consistently.
+
+01:31.960 --> 01:35.762
+Change the group key in the source, and replay
+finds a different command.
+
+01:40.060 --> 01:41.614
+A retry runs a check again.
+
+01:41.614 --> 01:45.181
+Replay tells us whether the decisions still
+match the record.

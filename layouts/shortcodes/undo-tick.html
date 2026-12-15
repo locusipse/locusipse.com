@@ -1,0 +1,5 @@
+{{ range resources.Match "undo-tick/**" }}{{ $url := .RelPermalink }}{{ end }}
+{{ $player := resources.Get "undo-tick/figures/undo.html" }}
+<iframe class="export-figure" title="Follow the change and try Undo in Switchyard" src="{{ $player.RelPermalink }}" height="980" hidden></iframe>
+<p><a href="{{ $player.RelPermalink }}?play=1">Open Switchyard on its own →</a></p>
+<noscript><p>The game needs JavaScript and WebAssembly. The traces below show both runs.</p></noscript>

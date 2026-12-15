@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" class="studio-theme">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Switchyard · Undo</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <style>
+    body {
+      width: min(94%, 700px);
+      margin: 0 auto;
+    }
+    .in-deck {
+      display: grid;
+      align-items: center;
+    }
+    figure#undo {
+      margin: 0;
+      padding-top: 12px;
+    }
+    nav,
+    .metrics,
+    .track,
+    .actions {
+      display: grid;
+      gap: 5px;
+    }
+    nav,
+    .metrics {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    nav button,
+    .actions button {
+      padding: 8px 2px;
+      border: 1px solid var(--rule);
+    }
+    .in-deck:not(.presentation) :is(nav, .controls) {
+      display: none;
+    }
+    article,
+    .metrics {
+      background: var(--tile);
+      border: 1px solid var(--rule);
+      box-shadow: 3px 3px var(--rule);
+      padding: 24px;
+      margin: 18px 0;
+    }
+    article {
+      min-height: 220px;
+    }
+    article p {
+      font: 24px/1.4 var(--display);
+      margin: 12px 0 0;
+    }
+    pre {
+      font: 19px/1.55 monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 14px 0 0;
+      color: var(--green);
+    }
+    .bad {
+      color: var(--red);
+    }
+    small {
+      letter-spacing: 0.09em;
+    }
+    #game {
+      padding: 22px 0;
+      border-top: 1px solid var(--rule);
+      margin-top: 24px;
+    }
+    .standalone body {
+      width: min(94%, 900px);
+    }
+    .standalone #game {
+      border: 0;
+      margin-top: 6vh;
+    }
+    .metrics {
+      text-align: center;
+      padding: 16px;
+    }
+    .metrics strong {
+      display: block;
+      font: 36px var(--display);
+      color: var(--green);
+    }
+    .track {
+      position: relative;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      text-align: center;
+      margin: 24px 0;
+    }
+    .track span {
+      padding: 80px 0 6px;
+      border-inline-start: 1px dashed var(--rule);
+      font: 18px monospace;
+    }
+    .track:before {
+      content: "";
+      position: absolute;
+      top: 64px;
+      width: 100%;
+      height: 7px;
+      border-block: 3px solid var(--ink);
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0 14px,
+        var(--rule) 14px 19px
+      );
+    }
+    .train {
+      width: 20%;
+      height: 65px;
+      position: absolute;
+      left: calc(var(--x) * 20%);
+      transition: left 0.35s ease-out;
+      color: var(--green);
+    }
+    .actions {
+      grid-template-columns: repeat(7, 1fr);
+    }
+    .actions button {
+      font-size: 18px;
+    }
+    #undoBtn,
+    .actions button:hover {
+      background: var(--green);
+      color: var(--tile);
+    }
+    #checkpoint {
+      font: 22px var(--display);
+      margin: 22px 0;
+    }
+    @media (max-width: 600px) {
+      .actions {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      article {
+        padding: 12px;
+      }
+      pre {
+        font-size: 15px;
+      }
+      .metrics strong,
+      article p {
+        font-size: 19px;
+      }
+      .metrics {
+        padding: 12px 0;
+      }
+      .train {
+        top: 10px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .train {
+        transition: none;
+      }
+    }
+  </style>
+  <body class="studio-figures">
+    <figure id="undo">
+      <div class="bar"><small></small><button class="play">Play</button></div>
+      <h2></h2>
+      <nav aria-label="Choose a step"></nav>
+      <article aria-live="polite"></article>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous step">←</button
+          ><button aria-label="Next step">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <section id="game" hidden>
+      <small>Switchyard &nbsp; / &nbsp; C · WebAssembly</small>
+      <h2>Try Right, Pause, then Undo.</h2>
+      <div class="metrics" aria-live="polite">
+        <div>Tick<strong></strong></div>
+        <div>Square<strong></strong></div>
+        <div>Mode<strong></strong></div>
+      </div>
+      <div class="track" aria-hidden="true">
+        <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
+        <svg class="train" viewBox="0 0 100 65">
+          <path
+            fill="currentColor"
+            d="M6 5h40v6h-4v14h23V11h-4V6h19v5h-4v14h6l6 20H10V11H6Z"
+          />
+          <path fill="var(--tile)" d="M16 12h19v15H16Z" />
+          <path fill="#ce6134" d="M4 43h84l9 10H4Z" />
+          <g stroke="var(--ink)" stroke-width="6" fill="var(--tile)">
+            <circle cx="23" cy="53" r="9" />
+            <circle cx="50" cy="53" r="9" />
+            <circle cx="77" cy="53" r="9" />
+          </g>
+        </svg>
+      </div>
+      <p id="checkpoint"></p>
+      <div class="actions">
+        <button data-key="L">Left</button
+        ><button id="right" data-key="R">Right</button
+        ><button id="pause" data-key="P">Pause</button
+        ><button data-key="U">Resume</button><button data-key="">Wait</button
+        ><button id="undoBtn" data-key="Z">Undo</button
+        ><button id="reset">Reset</button>
+      </div>
+    </section>
+    <script src="undo-data.js"></script>
+    <script type="module">
+      import { playback } from "../playback.js";
+      const r = window.undoRun,
+        root = document.querySelector("#undo"),
+        game = document.querySelector("#game"),
+        query = new URLSearchParams(location.search);
+      const rows = [
+        [
+          "Request",
+          "Switchyard",
+          "Undo the pause",
+          "Start on square 2, running.",
+          "Right   →   Pause   →   Undo",
+          "Finish running on square 3. What tick is it?",
+        ],
+        [
+          "Rule",
+          "Forma",
+          "Keep the clock moving",
+          "intent/map.kdl",
+          r.rule,
+          "Each command here occupies its own tick.",
+        ],
+        [
+          "Spec",
+          "Forma",
+          "A test for the third tick",
+          "Spec Kit · undo.1",
+          "given running at x=2 before tick one\nwhen replay R / P / Z\nthen 1:3:G  2:3:P  3:3:G",
+          "Read each snapshot as tick, square, then G for running or P for paused.",
+        ],
+        [
+          "Claim",
+          "Planar",
+          "Claim the change",
+          "Item 1 · Author",
+          "R   →   P   →   Z\n3   ·   3   ·   running",
+          "Check the pause example before handing the change to review.",
+        ],
+        [
+          "Checks",
+          "Centurion",
+          "Five checks fail",
+          "First implementation",
+          r.before.checks.at(-1) +
+            "\n" +
+            r.before.checks
+              .filter((x) => x.includes("FAIL"))
+              .map((x) => x.split(" ")[0])
+              .join("    "),
+          "Every failure involves restoring a checkpoint.",
+        ],
+        [
+          "Trace",
+          "Centurion",
+          "Tick two appears twice",
+          "T8 · undo.1",
+          "Observed    " +
+            r.before.checks[7].split("FAIL ")[1] +
+            "\nExpected    " +
+            r.after.checks[7].split("PASS ")[1],
+          "Undo gets the square and mode right. The clock repeats a tick.",
+        ],
+        [
+          "Patch",
+          "Switchyard · C",
+          "Keep time out of the checkpoint",
+          "simulation/step.c",
+          "state->x = state->previous_x;\nstate->paused = state->previous_paused;\nstate->saved = false;",
+          "Consume the saved state, then increment the current tick.",
+        ],
+        [
+          "Handoff",
+          "Planar",
+          "A replay for the reviewer",
+          "Item 1 · Author → Reviewer",
+          "commit " + r.commit.slice(0, 12) + "\n" + r.note,
+          "The reviewer can repeat the same three inputs.",
+        ],
+        [
+          "Review",
+          "Centurion · Planar",
+          "All twelve checks pass",
+          "T8 · undo.1",
+          r.after.checks[7] + "\n" + r.after.checks.at(-1),
+          "Run " + r.after.run,
+        ],
+      ];
+      if (query.has("play")) {
+        root.hidden = true;
+        document.documentElement.classList.add("standalone");
+      } else {
+        for (const [name] of rows) {
+          const b = document.createElement("button");
+          b.textContent = name;
+          root.querySelector("nav").append(b);
+        }
+        playback(root, {
+          buttons: "nav button",
+          startPaused: true,
+          delay: 8300,
+          render(i) {
+            const [, phase, title, label, code, note] = rows[i];
+            root.querySelector(".bar small").textContent =
+              phase + "   /   " + (i + 1) + " of 9";
+            root.querySelector("h2").textContent = title;
+            const article = root.querySelector("article");
+            article.replaceChildren();
+            for (const [tag, value] of [
+              ["small", label],
+              ["pre", code],
+              ["p", note],
+            ]) {
+              const el = document.createElement(tag);
+              el.textContent = value;
+              if (tag === "pre" && [4, 5].includes(i)) el.className = "bad";
+              article.append(el);
+            }
+            root.querySelector("figcaption span").textContent = phase;
+          },
+        });
+      }
+      if (!["film", "presentation", "recording"].includes(query.get("mode"))) {
+        const { instance } = await WebAssembly.instantiate(
+          await (await fetch("undo.wasm")).arrayBuffer(),
+        );
+        const g = instance.exports,
+          mode = (v) => (v ? "Paused" : "Running");
+        function draw() {
+          game.dataset.tick = g.tick();
+          game
+            .querySelectorAll("strong")
+            .forEach(
+              (el, i) =>
+                (el.textContent = [g.tick(), g.position(), mode(g.paused())][
+                  i
+                ]),
+            );
+          game.style.setProperty("--x", g.position());
+          game.querySelector("#checkpoint").textContent =
+            "Checkpoint · " +
+            (g.saved()
+              ? "Square " + g.prior_x() + " / " + mode(g.prior_mode())
+              : "Empty");
+        }
+        game.querySelectorAll("button").forEach(
+          (b) =>
+            (b.onclick = () => {
+              if (b.id === "reset") g.reset();
+              else {
+                if (b.dataset.key) g.queue(b.dataset.key.charCodeAt(0));
+                g.advance();
+              }
+              draw();
+            }),
+        );
+        draw();
+        game.hidden = false;
+        game.dataset.ready = "";
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "duration": "1 min 51 sec",
+  "chapters": [
+    {
+      "start": 0,
+      "label": "0:00",
+      "title": "What should Undo restore?"
+    },
+    {
+      "start": 10.68,
+      "label": "0:11",
+      "title": "The request"
+    },
+    {
+      "start": 19,
+      "label": "0:19",
+      "title": "Write the Forma rule"
+    },
+    {
+      "start": 35.64,
+      "label": "0:36",
+      "title": "Claim the Planar item"
+    },
+    {
+      "start": 43.96,
+      "label": "0:44",
+      "title": "Reproduce the clock bug"
+    },
+    {
+      "start": 60.6,
+      "label": "1:01",
+      "title": "Fix the checkpoint"
+    },
+    {
+      "start": 77.24,
+      "label": "1:17",
+      "title": "Play the compiled loop"
+    },
+    {
+      "start": 102.2,
+      "label": "1:42",
+      "title": "Verify the change"
+    }
+  ]
+}
