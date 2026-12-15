@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" class="studio-theme"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switchyard · Command playground</title>
+<link rel="stylesheet" href="../theme.css">
+<body class="studio-figures" style="width:min(94%,700px);margin:3vh auto">
+<link rel="stylesheet" href="lab.css" />
+<section id="lab" aria-label="Command playground" tabindex="0">
+  <header>
+    <small>Switchyard &nbsp; / &nbsp; Browser simulation</small
+    ><button id="reset">Reset</button>
+  </header>
+  <h2>One log, two game loops</h2>
+  <div id="lanes" aria-live="polite"></div>
+  <div class="strip">
+    <button id="repeat">▶ Replay</button>
+    <button id="prev" aria-label="Previous tick">−</button>
+    <input type="range" min="0" id="cursor" aria-label="Playback tick" />
+    <button id="next" aria-label="Next tick">+</button>
+    <b id="tick"></b>
+  </div>
+  <div class="history" aria-label="Recorded ticks"></div>
+  <div class="panel">
+    <div class="line">
+      <small id="queueTitle">Command queue</small
+      ><button id="pop">Remove last</button>
+    </div>
+    <div id="queue" aria-live="polite"></div>
+    <div class="pad">
+      <button data-key="L">← Left</button><button data-key="R">Right →</button>
+      <button data-key="P">Pause</button><button data-key="U">Resume</button>
+      <button id="step">Run tick ↵</button>
+    </div>
+    <p>
+      Focus the playground. Use ← or → to queue moves, P to pause, U to resume
+      and Enter to run a tick. An empty queue advances the clock.
+    </p>
+    <div class="line">
+      <button id="undo">↶ Undo</button><button id="redo">↷ Redo</button
+      ><button id="clear">New run</button>
+    </div>
+    <form>
+      <label for="log">Input log</label
+      ><input
+        id="log"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="32"
+        aria-describedby="hint"
+      /><button>Load</button>
+    </form>
+    <p id="hint">
+      R and L move. P pauses. U resumes. Separate ticks with / and leave a tick
+      blank to wait. Up to 32 characters.
+    </p>
+    <div id="notice" role="status"></div>
+  </div>
+  <div class="spec">
+    <small>Forma &nbsp; / &nbsp; Recorded excerpts</small>
+    <div class="pair">
+      <button data-policy="0">Capture order</button
+      ><button data-policy="1">Controls first</button>
+    </div>
+    <code id="rule"></code>
+    <div class="pair">
+      <button data-shape="0">Spec Kit</button
+      ><button data-shape="1">OpenSpec</button>
+    </div>
+    <pre id="excerpt"></pre>
+    <p>
+      The recorded case always uses Right then Pause. Select a policy to see its
+      rule and expected snapshot. Your own inputs run locally above.
+    </p>
+  </div>
+</section>
+<script type="module" src="lab.js"></script>
+<script src="tick-data.js"></script></body></html>

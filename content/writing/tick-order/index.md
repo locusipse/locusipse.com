@@ -20,11 +20,16 @@ Suppose opening the menu should suppress movement for that whole tick.
 The input log still reads `RP`. We can change what the simulation does
 with that log and watch the two runs diverge.
 
-Open **Try your own input log** below the replay. Start with `RP`, then
-reverse it to `PR`. Both loops agree on the second input. A test suite
-that only tried that order would miss the difference.
+The playground below the replay shows both trains after the first
+tick. The red train has moved to three. The green train has stayed
+on two. Press **Replay** to see whether either train moves on resume.
 
 {{< tick-order >}}
+
+Select **New run**, queue Pause and Right, then select **Run tick**.
+Both trains stay on two. A test suite that only tried this order
+would miss the difference. Rewind to zero and reverse the commands.
+**Undo** restores the previous run.
 
 ## Steer the specification
 
