@@ -198,3 +198,11 @@ The tick-order case study pairs the recorded C traces with a browser model.
 The article iframe accepts short command logs locally and runs both policies
 from the same starting position. Presentation and recording modes hide the
 input field and follow the twelve recorded steps.
+
+### Workflow replay
+
+The workflow-replay case study combines the recorded timeline with a
+read-only capture of Centurion Explorer in the film. The figure reads
+three local extracts. It shows command intervals and child completion
+times separately. Selecting a run or scrubbing its history never submits
+a workflow. The public page needs no Explorer service.

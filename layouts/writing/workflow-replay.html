@@ -1,0 +1,33 @@
+{{ define "main" }}
+<article class="case">
+  <div class="case-title">
+    <a class="kicker" href="/writing/">Writing &nbsp; / &nbsp; Case study</a>
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+    {{ partial "post-byline.html" (dict "page" . "duration" (partial "recording.html" .).duration) }}
+  </div>
+  <div class="screening">
+    <div>
+      {{ partial "video.html" (dict "page" . "title" "Reading the pause check in Centurion Explorer") }}
+      <p class="footage"><a href="workflow-replay.mp4">Open recording</a> · <a href="#account">Written account ↓</a></p>
+    </div>
+    {{ partial "chapters.html" . }}
+  </div>
+  <div class="reading" id="account">
+    <aside>
+      <details class="contents" open>
+        <summary class="kicker">In this note</summary>
+        {{ .TableOfContents }}
+      </details>
+      {{ range slice "centurion" }}
+      <a class="related" href="/projects/{{ . }}/">{{ title . }} →</a>
+      {{ end }}
+    </aside>
+    <div class="prose">{{ .Content }}
+      <nav class="post-nav" aria-label="More posts"><a href="/writing/">← All writing</a><a href="/writing/tick-order/">Does the player move? →</a></nav>
+    </div>
+  </div>
+</article>
+{{ with resources.Get "js/figures.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ with resources.Get "js/player.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ end }}

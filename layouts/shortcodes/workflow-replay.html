@@ -1,0 +1,4 @@
+{{ range resources.Match "workflow-replay/**" }}{{ $url := .RelPermalink }}{{ end }}
+{{ $player := resources.Get "workflow-replay/figures/workflow.html" }}
+<iframe class="export-figure" title="Compare three Centurion runs and inspect the retry" src="{{ $player.RelPermalink }}" height="720" hidden></iframe>
+<noscript><p>Order and Trace ran once each. Pause returned 75 on its first attempt and zero on its second. All three children completed before the parent joined them.</p></noscript>
