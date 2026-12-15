@@ -58,7 +58,7 @@ The homepage and Centurion page share the `join`, `recording-link` and `player`
 partials. `assets/js/player.js` opens a native dialog and seeks to the
 requested time. Without JavaScript the links open the article or recording.
 Each filmed case study keeps one MP4, a poster and English captions in
-its page bundle. The Colours and Forma templates use `video.html` to
+its page bundle. All three filmed articles use `video.html` to
 select the bundle’s MP4. Their chapter links seek within the inline player.
 The `demo-video` shortcode uses the same partial.
 The header has a skip link and a compact disclosure on phones. The theme
@@ -68,9 +68,11 @@ The three writing templates share `post-byline.html`, which links each
 tag to its Hugo term page. The Forma article uses the `forma-figure`
 shortcode to show a specification comparison, a game replay, a terminal
 recording and a walkthrough of the specification, plan, tasks, C source
-and test. When replacing the film, update the duration and chapter links
-in `layouts/writing/forma.html` from the recording’s chapter times.
-Keep the fractional seconds for seeking and round the visible labels.
+and test. The [recording partial](../layouts/_partials/recording.html)
+reads the film duration and chapters from the bundle’s `recording.json`.
+The chapter links use fractional seconds for seeking and rounded labels
+for display. The homepage and Centurion page use the same metadata for
+the Colours running time and Parallel branches link.
 Each frame selects one figure with the `figure` query parameter so the
 browser does not scroll the article to an embedded fragment. The parent page uses
 `assets/js/figures.js` to fit the frame to its contents. Readers without
@@ -83,8 +85,7 @@ query parameter handling in `figures/player.js` and the matching
 the shortcode. The site build needs no additional tools.
 
 The [Planar article](../content/writing/planar/index.md) uses
-[its own template](../layouts/writing/planar.html). Its front matter
-supplies the duration and a list of chapter times, labels and titles.
+[its own template](../layouts/writing/planar.html).
 The `planar-ledger` shortcode publishes the replay under `assets/planar/`
 when the article renders. It starts paused. Readers without JavaScript
 can follow the commands and results in the article.

@@ -44,3 +44,12 @@ of contents. Preview with `make drafts` before publishing.
 Add `tags: [demo, machina]` to an AI-generated demonstration, or
 `tags: [overview, machina]` to an AI-generated overview. Tag descriptions
 live under `content/tags/`.
+
+## Film metadata
+
+The Forma, Planar and Colours articles keep the running time and chapter links
+in `recording.json` beside the film. Replace the metadata with each new cut.
+Use the [Planar recording](../../content/writing/planar/recording.json) as
+an example. Preserve fractional seconds in `start` and round only the visible
+`label`. Keep one chapter named `Parallel branches` in Colours so the homepage
+and Centurion page can seek to the recorded sessions.

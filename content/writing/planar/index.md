@@ -4,13 +4,6 @@ layout: planar
 date: 2026-12-14
 tags: [demo, machina]
 description: "An author changed one letter in a test and handed the work to a reviewer. We followed the commit through Planar to see what the next session could recover."
-duration: "1 min 43 sec"
-chapters:
-  - [0, "0:00", "Is the work done?"]
-  - [8.2, "0:08", "Two passing results"]
-  - [28.6, "0:29", "A commit in Planar"]
-  - [55.8, "0:56", "The handoff"]
-  - [76.2, "1:16", "Review and completion"]
 ---
 
 The most useful result of this review was a failing test. We had two

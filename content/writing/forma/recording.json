@@ -1,0 +1,30 @@
+{
+  "duration": "2 min 05 sec",
+  "chapters": [
+    {
+      "start": 0,
+      "label": "0:00",
+      "title": "Whose turn is it?"
+    },
+    {
+      "start": 16.7,
+      "label": "0:17",
+      "title": "Inside the Forma viewer"
+    },
+    {
+      "start": 41.9,
+      "label": "0:42",
+      "title": "Three specifications"
+    },
+    {
+      "start": 73.5,
+      "label": "1:14",
+      "title": "From specification to C"
+    },
+    {
+      "start": 109.4,
+      "label": "1:49",
+      "title": "Commands and game state"
+    }
+  ]
+}

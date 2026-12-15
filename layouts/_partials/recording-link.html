@@ -1,1 +1,6 @@
-<a href="/writing/colours/colours.mp4#t=63" data-play="63">Parallel branches · Earlier Explorer interface · 1:03 →</a>
+{{ $page := site.GetPage "/writing/colours" }}
+{{ $matches := where (partial "recording.html" $page).chapters "title" "Parallel branches" }}
+{{ if ne (len $matches) 1 }}{{ errorf "Expected one Parallel branches chapter in Colours" }}{{ end }}
+{{ with index $matches 0 }}
+<a href="/writing/colours/colours.mp4#t={{ .start }}" data-play="{{ .start }}">{{ .title }} · Earlier Explorer interface · {{ .label }} →</a>
+{{ end }}

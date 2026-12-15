@@ -1,0 +1,7 @@
+{{ $movie := (.Resources.GetMatch "*.mp4").RelPermalink }}
+<nav aria-label="Recording chapters">
+  <div class="kicker">In the recording</div>
+  {{ range (partial "recording.html" .).chapters }}
+    <a href="{{ $movie }}#t={{ .start }}" data-play="{{ .start }}"><i>{{ .label }}</i>{{ .title }}</a>
+  {{ end }}
+</nav>

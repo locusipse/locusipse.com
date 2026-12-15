@@ -4,16 +4,11 @@
     <a class="kicker" href="/writing/">Writing &nbsp; / &nbsp; Case study</a>
     <h1>{{ strings.TrimSuffix " in Colours" .Title }} <em>in Colours</em></h1>
     <p class="lede">{{ .Description }}</p>
-    {{ partial "post-byline.html" (dict "page" . "duration" "1 min 27 sec") }}
+    {{ partial "post-byline.html" (dict "page" . "duration" (partial "recording.html" .).duration) }}
   </div>
   <div class="screening">
     <div>{{ partial "video.html" (dict "page" . "title" "Colours workflow demonstration") }}<p class="footage">Earlier Explorer interface · <a href="#one-file-two-edits">Written account ↓</a></p></div>
-    <nav aria-label="Recording chapters">
-      <div class="kicker">In the recording</div>
-      {{ range slice (slice 0 "0:00" "Reading the history") (slice 29 "0:29" "Replay checks") (slice 42 "0:42" "Live run introduction") (slice 48 "0:48" "Ordered edits") (slice 63 "1:03" "Parallel branches") (slice 71.5 "1:12" "Shared interval") (slice 78.5 "1:19" "Join and results") }}
-        <a href="{{ $.RelPermalink }}colours.mp4#t={{ index . 0 }}" data-play="{{ index . 0 }}"><i>{{ index . 1 }}</i>{{ index . 2 }}</a>
-      {{ end }}
-    </nav>
+    {{ partial "chapters.html" . }}
   </div>
   <div class="reading">
     <aside class="evidence">

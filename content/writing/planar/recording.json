@@ -1,0 +1,30 @@
+{
+  "duration": "1 min 43 sec",
+  "chapters": [
+    {
+      "start": 0,
+      "label": "0:00",
+      "title": "Is the work done?"
+    },
+    {
+      "start": 8.2,
+      "label": "0:08",
+      "title": "Two passing results"
+    },
+    {
+      "start": 28.6,
+      "label": "0:29",
+      "title": "A commit in Planar"
+    },
+    {
+      "start": 55.8,
+      "label": "0:56",
+      "title": "The handoff"
+    },
+    {
+      "start": 76.2,
+      "label": "1:16",
+      "title": "Review and completion"
+    }
+  ]
+}

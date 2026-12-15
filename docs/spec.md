@@ -68,7 +68,10 @@ in [the guide to writing a post](guides/writing-a-post.md).
   illustration. A collapsible contents list sits beside the article on
   desktop and above it on phones. The article links to a neighbouring post.
 
-- The Colours case study uses a captioned recording with five chapter
+- Each filmed article supplies `recording.json` in its page bundle. It
+  gives the duration and each chapter’s start in seconds, display label
+  and title. Fractional starts preserve the exact seek position.
+- The Colours case study uses a captioned recording with seven chapter
   links, a schematic and a written account of the checks. It preserves
   the original article URL and release notes heading.
 - Drafts and future-dated posts are left out of the published site.

@@ -4,19 +4,14 @@
     <a class="kicker" href="/writing/">Writing &nbsp; / &nbsp; Case study</a>
     <h1>{{ strings.TrimSuffix " in Forma" .Title }} <em>in Forma</em></h1>
     <p class="lede">{{ .Description }}</p>
-    {{ partial "post-byline.html" (dict "page" . "duration" "2 min 05 sec") }}
+    {{ partial "post-byline.html" (dict "page" . "duration" (partial "recording.html" .).duration) }}
   </div>
   <div class="screening">
     <div>
       {{ partial "video.html" (dict "page" . "title" "Follow an occupied square from the Forma viewer to a test in C") }}
       <p class="footage"><a href="forma.mp4">Open recording</a> · <a href="#account">Written account ↓</a></p>
     </div>
-    <nav aria-label="Recording chapters">
-      <div class="kicker">In the recording</div>
-      {{ range slice (slice 0 "0:00" "Whose turn is it?") (slice 16.7 "0:17" "Inside the Forma viewer") (slice 41.9 "0:42" "Three specifications") (slice 73.5 "1:14" "From specification to C") (slice 109.4 "1:49" "Commands and game state") }}
-        <a href="{{ $.RelPermalink }}forma.mp4#t={{ index . 0 }}" data-play="{{ index . 0 }}"><i>{{ index . 1 }}</i>{{ index . 2 }}</a>
-      {{ end }}
-    </nav>
+    {{ partial "chapters.html" . }}
   </div>
   <div class="reading" id="account">
     <aside>
