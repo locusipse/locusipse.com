@@ -5,7 +5,11 @@
     <h1>{{ .Params.headline }}</h1>
     <p class="subtitle">{{ .Params.subtitle }}</p>
     <p class="lede">{{ .Params.lede }}</p>
+    {{ with site.GetPage "/writing/export-proof" }}
+    <p class="finding"><a href="{{ .RelPermalink }}">Watch one bug move through all three tools</a> · {{ (partial "recording.html" .).duration }}</p>
+    {{ else }}
     <p class="finding">In the <a href="#colours">Colours experiment</a>, three sessions ran concurrently for <strong>9.525 seconds</strong>.</p>
+    {{ end }}
     <div class="actions"><a class="btn" href="/projects/centurion/">Centurion project →</a>{{ partial "watch.html" . }}</div>
   </div>
   <figure>

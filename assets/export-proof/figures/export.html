@@ -1,0 +1,295 @@
+<!doctype html>
+<html class="studio-theme" lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>One fix · From the rule to the run</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <style>
+    body {
+      width: min(94%, 700px);
+      margin: 0 auto;
+    }
+    .in-deck {
+      display: grid;
+      align-items: center;
+    }
+    figure#proof {
+      margin: 0;
+      padding: 12px 0 0;
+    }
+    ol,
+    nav,
+    ul {
+      display: grid;
+      padding: 0;
+      list-style: none;
+    }
+    ol {
+      grid-template-columns: repeat(3, 1fr);
+      border-block: 1px solid var(--rule);
+      margin: 12px 0 22px;
+    }
+    ol li {
+      text-align: center;
+      font: 22px var(--display);
+      padding: 12px 0;
+      color: var(--muted);
+    }
+    ol li.active {
+      background: var(--green);
+      color: var(--tile);
+    }
+    nav {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      margin-bottom: 18px;
+    }
+    nav button {
+      border: 1px solid var(--rule);
+      padding: 7px 2px;
+    }
+    article {
+      background: var(--tile);
+      border: 1px solid var(--rule);
+      box-shadow: 3px 3px var(--rule);
+      padding: 22px;
+      margin: 0 4px 24px 0;
+      min-height: 219px;
+    }
+    article p {
+      margin: 9px 0 0;
+      font: 21px/1.45 var(--mono);
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    article p + p {
+      margin-top: 16px;
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      color: var(--green);
+    }
+    article p.error {
+      color: var(--red);
+    }
+    ul {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      margin: 16px 0 0;
+    }
+    ul li {
+      color: var(--green);
+      background: var(--wash);
+      text-align: center;
+      font: 15px/1.65 var(--mono);
+      padding: 9px 0;
+    }
+    ul li.fail {
+      color: var(--red);
+      background: var(--tint);
+    }
+    ul b {
+      display: block;
+    }
+    .in-deck:not(.presentation) :is(nav, .controls) {
+      display: none;
+    }
+    .in-deck:not(.presentation) {
+      box-sizing: border-box;
+      padding-bottom: 60px;
+    }
+    @media (max-width: 540px) {
+      nav button {
+        font-size: 11px;
+      }
+      ol li {
+        font-size: 18px;
+      }
+      article {
+        padding: 12px;
+        min-height: 204px;
+      }
+      article p {
+        font-size: 14px;
+      }
+      ul {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      ul li {
+        font-size: 12px;
+        padding: 4px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      ul li {
+        animation: arrive 0.36s var(--delay) both;
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+    }
+  </style>
+  <body class="studio-figures">
+    <figure id="proof">
+      <div class="bar">
+        <small>Shopping list &nbsp; / &nbsp; Recorded exercise</small
+        ><button class="play">Play</button>
+      </div>
+      <h2></h2>
+      <ol>
+        <li>Forma</li>
+        <li>Planar</li>
+        <li>Centurion</li>
+      </ol>
+      <nav aria-label="Choose a step"></nav>
+      <article aria-live="polite"></article>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous step">←</button
+          ><button aria-label="Next step">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <script src="export-data.js"></script>
+    <script type="module">
+      import { playback } from "../playback.js";
+      const root = document.querySelector("figure");
+      const r = window.exportProof;
+      const rows = [
+        [
+          "Rule",
+          0,
+          "Which entry comes first?",
+          "PRD-R2 · Insertion order",
+          "tea   →   apples",
+          "Keep the order of insertion.",
+          "The Forma shopping-list specification gives the requirement a stable identifier.",
+        ],
+        [
+          "Example",
+          0,
+          "Compare the complete output",
+          "TEST-2 · Expected bytes",
+          String.raw`tea\napples\n`,
+          r.spec.split("|")[4].trim(),
+          "0a is a line feed. The final entry also has one.",
+        ],
+        [
+          "Claim",
+          1,
+          "One item for the fix",
+          "Item 1 · Active",
+          r.title,
+          "Author · Reproduce TEST-2.",
+          "The author claims item 1 before the first run.",
+        ],
+        [
+          "Run",
+          2,
+          "One check fails",
+          "First run · " + r.before.status,
+          r.before.checks.at(-1),
+          r.before,
+          "Centurion ran the Python verifier through centurion.check@1.",
+        ],
+        [
+          "Failure",
+          2,
+          "The right groceries in the wrong order",
+          "TEST-2 · PRD-R2",
+          String.raw`Expected    tea\napples\n`,
+          "Actual      " + r.before.checks[1].split("'")[1],
+          "The exporter sorted the entries before writing them.",
+        ],
+        [
+          "Fix",
+          -1,
+          "Remove the sort",
+          "Git · groceries · " + r.commit.slice(0, 7),
+          ...r.change,
+          "The author changed one line. The specification and checks stayed fixed.",
+        ],
+        [
+          "Release",
+          1,
+          "A commit still needs a review",
+          "Item 1 · Active",
+          "Linked commit   " + r.commit.slice(0, 7),
+          r.next,
+          "The author's release note becomes the next action.",
+        ],
+        [
+          "Review",
+          2,
+          "Run the same six checks",
+          "Reviewer · Second claim",
+          "groceries-proof@2",
+          "centurion.check@1   →   verify.py",
+          "The second run uses the same installed workflow and the revised exporter.",
+        ],
+        [
+          "Result",
+          2,
+          "Tea comes first",
+          "Second run · " + r.after.status,
+          r.after.checks[1].split("'")[1],
+          r.after,
+          "All six checks passed. TEST-2 now matches every byte.",
+        ],
+        [
+          "Close",
+          1,
+          "Keep the evidence with the change",
+          "Planar · " + r.commit.slice(0, 7),
+          r.item,
+          "6 of 6 passed in Centurion run\n" + r.after.run,
+          "The completion note points to the successful run. The commit identifies the code.",
+        ],
+      ];
+      function node(tag, text) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        return el;
+      }
+      for (const [name] of rows)
+        root.querySelector("nav").append(node("button", name));
+      playback(root, {
+        buttons: "nav button",
+        startPaused: true,
+        delay: 8500,
+        render(i) {
+          const [, project, title, label, first, second, caption] = rows[i];
+          root.querySelector("h2").textContent = title;
+          root
+            .querySelectorAll("ol li")
+            .forEach((el, j) => el.classList.toggle("active", project === j));
+          const article = root.querySelector("article");
+          article.replaceChildren(node("small", label), node("p", first));
+          if (typeof second === "string") {
+            const p = node("p", second);
+            if (i === 4) p.className = "error";
+            article.append(p);
+          } else {
+            const checks = node("ul", "");
+            second.checks.slice(0, 6).forEach((line, k) => {
+              const [id, , verdict] = line.split(" ");
+              const li = node("li", id);
+              li.append(node("b", verdict));
+              li.style.setProperty("--delay", k * 110 + "ms");
+              if (verdict === "FAIL") li.className = "fail";
+              checks.append(li);
+            });
+            article.append(checks);
+          }
+          root.querySelector("figcaption span").textContent = caption;
+          article.classList.remove("fade");
+          void article.offsetWidth;
+          article.classList.add("fade");
+        },
+      });
+    </script>
+  </body>
+</html>

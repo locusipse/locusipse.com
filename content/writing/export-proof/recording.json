@@ -1,0 +1,35 @@
+{
+  "duration": "1 min 21 sec",
+  "chapters": [
+    {
+      "start": 0,
+      "label": "0:00",
+      "title": "Why apples came first"
+    },
+    {
+      "start": 9.4,
+      "label": "0:09",
+      "title": "The Forma specification"
+    },
+    {
+      "start": 23.8,
+      "label": "0:24",
+      "title": "Claim the Planar item"
+    },
+    {
+      "start": 31,
+      "label": "0:31",
+      "title": "The failed Centurion run"
+    },
+    {
+      "start": 45.4,
+      "label": "0:45",
+      "title": "The one-line fix"
+    },
+    {
+      "start": 59.8,
+      "label": "1:00",
+      "title": "Verify and close"
+    }
+  ]
+}
