@@ -189,4 +189,5 @@ There is no theme, no npm and no other build step.
 The export-proof article uses the shared recording and chapter partials.
 Its shortcode publishes a self-contained figure under assets/export-proof.
 The figure reads a recorded extract and makes no calls to product services.
-The home page links to the case study when Hugo includes it in the build.
+The home page links to the published case study from its opening section.
+The link shows the duration from the same recording metadata as the article.
