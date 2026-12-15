@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00.480 --> 00:04.000
+You press right and pause in the same tick.
+Does your character move?
+
+00:04.800 --> 00:08.600
+Let's build a game loop where we can change
+that answer, and prove it.
+
+00:09.400 --> 00:10.684
+Start on square two.
+
+00:10.684 --> 00:14.600
+We record two commands for tick one. Move
+right, then pause.
+
+00:17.500 --> 00:21.180
+In capture order, the player moves to three
+before the game pauses.
+
+00:25.600 --> 00:26.995
+Now we steer the design.
+
+00:26.995 --> 00:31.120
+Resolve pause and resume first. If we finish
+paused, discard movement.
+
+00:33.700 --> 00:36.414
+We keep the same rule identifier in Forma.
+
+00:36.414 --> 00:38.740
+The new example expects square two.
+
+00:41.800 --> 00:44.585
+Here are two ways to hand off the same rule.
+
+00:44.585 --> 00:47.560
+A feature specification, or a change proposal.
+
+00:49.900 --> 00:52.046
+In Planar, the author claims one item.
+
+00:52.046 --> 00:55.660
+The goal is to change the loop without
+rewriting the input log.
+
+00:58.000 --> 01:02.560
+Centurion runs the new checks against the old
+loop. We still land on three.
+
+01:06.100 --> 01:07.545
+In C, a command is data.
+
+01:07.545 --> 01:11.460
+The game state holds the tick, the position,
+and the pause flag.
+
+01:14.200 --> 01:15.531
+We scan the batch twice.
+
+01:15.531 --> 01:19.080
+Apply controls in order, then move only if the
+game is running.
+
+01:22.300 --> 01:24.160
+Try a second tick while paused.
+
+01:24.160 --> 01:28.060
+That move is discarded. Resuming on tick three
+leaves us on two.
+
+01:30.400 --> 01:32.697
+The reviewer runs all six checks again.
+
+01:32.697 --> 01:35.760
+We compare every snapshot, including an empty
+tick.
+
+01:38.500 --> 01:39.650
+All six pass.
+
+01:39.650 --> 01:44.501
+Planar keeps the run with the commit, so we
+can trace the result back to the rule.

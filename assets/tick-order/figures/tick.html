@@ -1,0 +1,425 @@
+<!doctype html>
+<html class="studio-theme" lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A pause in the game loop</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <style>
+    body {
+      width: min(94%, 700px);
+      margin: 0 auto;
+    }
+    .in-deck {
+      display: grid;
+      align-items: center;
+    }
+    figure#proof {
+      margin: 0;
+      padding: 12px 0 0;
+    }
+    ol,
+    nav,
+    ul {
+      display: grid;
+      padding: 0;
+      list-style: none;
+    }
+    ol {
+      grid-template-columns: repeat(3, 1fr);
+      border-block: 1px solid var(--rule);
+      margin: 12px 0 22px;
+    }
+    ol li {
+      text-align: center;
+      font: 22px var(--display);
+      padding: 12px 0;
+      color: var(--muted);
+    }
+    ol li.active {
+      background: var(--green);
+      color: var(--tile);
+    }
+    nav {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      margin-bottom: 18px;
+    }
+    nav button {
+      border: 1px solid var(--rule);
+      padding: 7px 2px;
+    }
+    article {
+      background: var(--tile);
+      border: 1px solid var(--rule);
+      box-shadow: 3px 3px var(--rule);
+      padding: 22px;
+      margin: 0 4px 24px 0;
+      min-height: 219px;
+    }
+    article p {
+      margin: 9px 0 0;
+      font: 21px/1.45 var(--mono);
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    article p + p {
+      margin-top: 16px;
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      color: var(--green);
+    }
+    article p.error {
+      color: var(--red);
+    }
+    ul {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      margin: 16px 0 0;
+    }
+    ul li {
+      color: var(--green);
+      background: var(--wash);
+      text-align: center;
+      font: 15px/1.65 var(--mono);
+      padding: 9px 0;
+    }
+    ul li.fail {
+      color: var(--red);
+      background: var(--tint);
+    }
+    ul b {
+      display: block;
+    }
+    .in-deck:not(.presentation) :is(nav, .controls) {
+      display: none;
+    }
+    .in-deck:not(.presentation) {
+      box-sizing: border-box;
+      padding-bottom: 60px;
+    }
+    @media (max-width: 540px) {
+      nav button {
+        font-size: 11px;
+      }
+      ol li {
+        font-size: 18px;
+      }
+      article {
+        padding: 12px;
+        min-height: 204px;
+      }
+      article p {
+        font-size: 14px;
+      }
+      ul {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      ul li {
+        font-size: 12px;
+        padding: 4px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      ul li {
+        animation: arrive 0.36s var(--delay) both;
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+    }
+
+    .track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin: 10px 0;
+    }
+    .track span {
+      background: var(--wash);
+      text-align: center;
+      font: 18px var(--mono);
+      padding: 9px 0;
+      border-bottom: 3px solid var(--rule);
+    }
+    .track .token {
+      background: var(--green);
+      color: var(--tile);
+      border-color: var(--green);
+    }
+    .track .token::before {
+      content: "◆ ";
+      font-size: 13px;
+    }
+    article p + p {
+      margin-top: 9px;
+      padding-top: 9px;
+    }
+    details {
+      margin: 1rem 0;
+      padding: 12px;
+      border: 1px solid var(--rule);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    input {
+      font: inherit;
+      max-width: 90%;
+      padding: 6px;
+    }
+    output {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 16px/1.6 var(--mono);
+    }
+    .in-deck details {
+      display: none;
+    }
+    @media (max-width: 540px) {
+      nav {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+  <body class="studio-figures">
+    <figure id="proof">
+      <div class="bar">
+        <small>Game loop &nbsp; / &nbsp; Recorded exercise</small
+        ><button class="play">Play</button>
+      </div>
+      <h2></h2>
+      <ol>
+        <li>Forma</li>
+        <li>Planar</li>
+        <li>Centurion</li>
+      </ol>
+      <nav aria-label="Choose a step"></nav>
+      <article aria-live="polite"></article>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous step">←</button
+          ><button aria-label="Next step">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <details>
+      <summary>Try your own input log</summary>
+      <p>
+        R moves right, L moves left, P pauses and U resumes. Separate ticks with
+        a slash. Two slashes leave a tick empty. The track runs from 0 to 4.
+      </p>
+      <label
+        >Commands <input value="RP/R/U/" maxlength="32" spellcheck="false"
+      /></label>
+      <p>
+        Each snapshot shows tick, position and mode. P means paused and G means
+        running. This browser model starts both loops at position two.
+      </p>
+      <output aria-live="polite"></output>
+    </details>
+    <script src="tick-data.js"></script>
+    <script type="module">
+      import { playback } from "../playback.js";
+      import { replay } from "./sim.js";
+      function board(container, x) {
+        const track = node("div", "");
+        track.className = "track";
+        for (let n = 0; n < 5; n++) {
+          const cell = node("span", n);
+          if (n === x) {
+            cell.className = "token";
+            cell.setAttribute("aria-label", "Player on " + n);
+          }
+          track.append(cell);
+        }
+        container.append(track);
+      }
+      const input = document.querySelector("input"),
+        out = document.querySelector("output");
+      function compare() {
+        out.replaceChildren();
+        try {
+          for (const mode of [false, true]) {
+            const trace = replay(input.value.toUpperCase(), mode);
+            out.append(
+              node(
+                "div",
+                (mode ? "Controls first" : "Capture order") +
+                  "\n" +
+                  trace.join("  "),
+              ),
+            );
+            board(out, Number(trace.at(-1).split(":")[1]));
+          }
+        } catch (error) {
+          out.textContent = error.message;
+        }
+      }
+      input.addEventListener("input", compare);
+      compare();
+      const root = document.querySelector("figure");
+      const r = window.tickOrder;
+      const rows = [
+        [
+          "Input",
+          -1,
+          "Two commands, one tick",
+          "Tick 1  ·  input log",
+          "RIGHT    →    PAUSE",
+          "Start at x = 2, running",
+          "One batch contains every command captured for this tick.",
+          2,
+        ],
+        [
+          "Order",
+          2,
+          "Move before pausing",
+          "Capture order  ·  6 of 6",
+          r.original,
+          "RP    →    " + r.baseline.checks[0].split(" ").at(-1),
+          "Read a snapshot as tick, position and mode. P means paused.",
+          3,
+        ],
+        [
+          "Steer",
+          0,
+          "Give controls priority",
+          "Design decision",
+          "RIGHT   PAUSE    →    PAUSE   RIGHT",
+          "Keep the log intact. Change dispatch.",
+          "The last pause or resume determines whether movement is allowed.",
+          2,
+        ],
+        [
+          "Rule",
+          0,
+          "Change the rule, keep its ID",
+          "intent/map.kdl",
+          'accept "' + r.rule + '" id="order.1"',
+          "RP    →    1:2:P",
+          "The expected snapshot now places the player on square two.",
+        ],
+        [
+          "Shapes",
+          0,
+          "One rule, two spec shapes",
+          "Forma  ·  dispatch",
+          "Spec Kit   dispatch/spec.md\norder.1    move then pause",
+          "OpenSpec   initial/specs/dispatch/spec.md\nTHEN       1:2:P",
+          "The feature spec and change package share the same acceptance case.",
+        ],
+        [
+          "Claim",
+          1,
+          "Keep the input log fixed",
+          "Planar  ·  item 1",
+          "Resolve controls before movement",
+          "Author    →    verify the baseline",
+          "Keep the batches fixed while revising the expected snapshots.",
+        ],
+        [
+          "Fail",
+          2,
+          "Two checks catch the old loop",
+          "Centurion  ·  new expectations",
+          "Expected 1:2:P    Got 1:3:P",
+          r.before,
+          "T1 catches the first tick. T5 catches the divergence across four ticks.",
+        ],
+        [
+          "State",
+          -1,
+          "Commands carry no game state",
+          "C17  ·  shared types",
+          "Command     RIGHT  LEFT  PAUSE  RESUME",
+          "GameState   tick   x   paused",
+          "The loop decodes the recorded commands. Only step changes GameState.",
+        ],
+        [
+          "Step",
+          -1,
+          "One batch, two passes",
+          "simulation/step.c  ·  algorithm",
+          "1   Apply PAUSE and RESUME in order.\n2   If running, apply moves in order.",
+          "++state->tick;",
+          "Even an empty batch advances the clock once.",
+        ],
+        [
+          "Trace",
+          2,
+          "A discarded move stays discarded",
+          "Replay  ·  RP / R / U",
+          "1:2:P   →   2:2:P   →   3:2:G",
+          "Resume at x = 2",
+          "The move at tick two never reaches a later tick. G means running.",
+          2,
+        ],
+        [
+          "Verify",
+          2,
+          "Compare every snapshot",
+          "Reviewer  ·  fourth tick empty",
+          r.after.checks[4].split(" ").slice(3).join("  "),
+          r.after,
+          "Each log runs twice from a fresh state. Both traces must match.",
+        ],
+        [
+          "Close",
+          1,
+          "From the rule to the run",
+          "Planar  ·  commit " + r.commit.slice(0, 7),
+          r.item,
+          "6 of 6 passed\n" + r.after.run,
+          "The reviewer records the successful Centurion run against the item.",
+        ],
+      ];
+      function node(tag, text) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        return el;
+      }
+      for (const [name] of rows)
+        root.querySelector("nav").append(node("button", name));
+      playback(root, {
+        buttons: "nav button",
+        startPaused: true,
+        delay: 8500,
+        render(i) {
+          const [, project, title, label, first, second, caption] = rows[i];
+          root.querySelector("h2").textContent = title;
+          root
+            .querySelectorAll("ol li")
+            .forEach((el, j) => el.classList.toggle("active", project === j));
+          const article = root.querySelector("article");
+          article.replaceChildren(node("small", label), node("p", first));
+          if (typeof second === "string") {
+            const p = node("p", second);
+            if (i === 6) p.className = "error";
+            article.append(p);
+          } else {
+            const checks = node("ul", "");
+            second.checks.slice(0, 6).forEach((line, k) => {
+              const [id, , verdict] = line.split(" ");
+              const li = node("li", id);
+              li.append(node("b", verdict));
+              li.style.setProperty("--delay", k * 110 + "ms");
+              if (verdict === "FAIL") li.className = "fail";
+              checks.append(li);
+            });
+            article.append(checks);
+          }
+          if (rows[i][7] !== undefined) board(article, rows[i][7]);
+          root.querySelector("figcaption span").textContent = caption;
+          article.classList.remove("fade");
+          void article.offsetWidth;
+          article.classList.add("fade");
+        },
+      });
+    </script>
+  </body>
+</html>
