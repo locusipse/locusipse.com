@@ -1,0 +1,40 @@
+{
+  "duration": "1 min 27 sec",
+  "chapters": [
+    {
+      "start": 0,
+      "label": "0:00",
+      "title": "Reading the history"
+    },
+    {
+      "start": 29,
+      "label": "0:29",
+      "title": "Replay checks"
+    },
+    {
+      "start": 42,
+      "label": "0:42",
+      "title": "Live run introduction"
+    },
+    {
+      "start": 48,
+      "label": "0:48",
+      "title": "Ordered edits"
+    },
+    {
+      "start": 63,
+      "label": "1:03",
+      "title": "Parallel branches"
+    },
+    {
+      "start": 71.5,
+      "label": "1:12",
+      "title": "Shared interval"
+    },
+    {
+      "start": 78.5,
+      "label": "1:19",
+      "title": "Join and results"
+    }
+  ]
+}

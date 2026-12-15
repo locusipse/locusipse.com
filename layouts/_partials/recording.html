@@ -1,0 +1,5 @@
+{{ $file := .Resources.Get "recording.json" }}
+{{ if not $file }}{{ errorf "%s needs recording.json" .RelPermalink }}{{ end }}
+{{ $recording := $file.Content | transform.Unmarshal }}
+{{ if not (and $recording.duration $recording.chapters) }}{{ errorf "Incomplete recording for %s" .RelPermalink }}{{ end }}
+{{ return $recording }}
