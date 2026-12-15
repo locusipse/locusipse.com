@@ -191,3 +191,10 @@ Its shortcode publishes a self-contained figure under assets/export-proof.
 The figure reads a recorded extract and makes no calls to product services.
 The home page links to the published case study from its opening section.
 The link shows the duration from the same recording metadata as the article.
+
+### Game-loop replay
+
+The tick-order case study pairs the recorded C traces with a browser model.
+The article iframe accepts short command logs locally and runs both policies
+from the same starting position. Presentation and recording modes hide the
+input field and follow the twelve recorded steps.
