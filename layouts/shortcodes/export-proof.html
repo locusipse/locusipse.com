@@ -1,0 +1,4 @@
+{{ range resources.Match "export-proof/**" }}{{ $url := .RelPermalink }}{{ end }}
+{{ $player := resources.Get "export-proof/figures/export.html" }}
+<iframe class="export-figure" title="Follow the ordering bug from the requirement through review" src="{{ $player.RelPermalink }}" height="620" hidden></iframe>
+<noscript><p>Only TEST-2 failed. Removing the sort restored insertion order and all six checks passed.</p></noscript>

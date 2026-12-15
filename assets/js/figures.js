@@ -1,5 +1,5 @@
 // The figures share the site's origin and keep their own typography.
-document.querySelectorAll('.forma-figure, .planar-figure, .colours-figure').forEach(function (frame) {
+document.querySelectorAll('.forma-figure, .planar-figure, .colours-figure, .export-figure').forEach(function (frame) {
   function fit() {
     var body = frame.contentDocument.body;
     if (!frame.hidden || !body || !body.querySelector('figure')) return;
