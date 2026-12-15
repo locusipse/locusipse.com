@@ -1,0 +1,40 @@
+{
+  "duration": "1 min 48 sec",
+  "chapters": [
+    {
+      "start": 0,
+      "label": "0:00",
+      "title": "One check failed"
+    },
+    {
+      "start": 10.36,
+      "label": "0:10",
+      "title": "Three child workflows"
+    },
+    {
+      "start": 26.56,
+      "label": "0:27",
+      "title": "A single retry"
+    },
+    {
+      "start": 42.76,
+      "label": "0:43",
+      "title": "Inspect the activity in Explorer"
+    },
+    {
+      "start": 67.06,
+      "label": "1:07",
+      "title": "Wait for the join"
+    },
+    {
+      "start": 75.16,
+      "label": "1:15",
+      "title": "When both attempts fail"
+    },
+    {
+      "start": 91.48,
+      "label": "1:31",
+      "title": "Change the group key"
+    }
+  ]
+}

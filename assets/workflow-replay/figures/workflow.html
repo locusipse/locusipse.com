@@ -1,0 +1,405 @@
+<!doctype html>
+<html class="studio-theme" lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Centurion · What does replay prove?</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <style>
+    body {
+      width: min(94%, 700px);
+      margin: auto;
+    }
+    .in-deck {
+      display: grid;
+      align-items: center;
+    }
+    figure#workflow {
+      margin: 18px 0;
+      padding-top: 12px;
+    }
+    h2 {
+      min-height: 1.1em;
+    }
+    nav,
+    .modes,
+    .scale,
+    .lane,
+    .readout,
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .modes {
+      margin-bottom: 12px;
+    }
+    nav button,
+    .modes button {
+      border: 1px solid var(--rule);
+      flex: auto;
+      padding: 10px 4px;
+    }
+    .modes button[aria-current="true"] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .chart {
+      border: 1px solid var(--rule);
+      background: var(--tile);
+      padding: 14px 20px;
+    }
+    .scale,
+    .readout,
+    .status {
+      justify-content: space-between;
+      font: 13px var(--mono);
+    }
+    .scale {
+      margin: 0 0 9px 110px;
+      color: var(--muted);
+    }
+    .lane {
+      height: 52px;
+      gap: 0;
+    }
+    .lane .name {
+      width: 110px;
+      font: 18px var(--display);
+    }
+    .lane small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .track {
+      position: relative;
+      flex: 1;
+      height: 100%;
+      border-inline: 1px solid var(--rule);
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0 calc(25% - 1px),
+        var(--rule) calc(25% - 1px) 25%
+      );
+    }
+    .track i {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--ink);
+      z-index: 2;
+    }
+    .attempt {
+      position: absolute;
+      top: 10px;
+      height: 32px;
+      background: var(--wash);
+      overflow: hidden;
+      border-radius: 3px;
+    }
+    .fill {
+      height: 100%;
+      background: var(--green);
+      opacity: 0.4;
+    }
+    .done .fill {
+      opacity: 1;
+    }
+    .error .fill {
+      background: repeating-linear-gradient(
+        135deg,
+        var(--red) 0 6px,
+        color-mix(in srgb, var(--red) 85%, var(--ink)) 6px 10px
+      );
+    }
+    .attempt b {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font: 600 13px var(--sans);
+      color: var(--tile);
+    }
+    .readout {
+      margin-top: 15px;
+      gap: 10px;
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      accent-color: var(--green);
+    }
+    .status {
+      background: var(--wash);
+      padding: 14px;
+      margin: 10px 0 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .status.error {
+      background: var(--tint);
+      color: var(--red);
+    }
+    nav {
+      margin: 12px 0;
+    }
+    #story {
+      min-height: 3.4em;
+      margin: 6px 0 14px;
+      font: 18px/1.5 var(--serif);
+    }
+    details {
+      font: 15px/1.55 var(--sans);
+      margin: 16px 0;
+    }
+    summary {
+      cursor: pointer;
+    }
+    pre {
+      font: 13px/1.65 var(--mono);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      padding: 14px;
+      background: var(--tile);
+    }
+    .in-deck .modes,
+    .in-deck details,
+    .in-deck input,
+    .in-deck:not(.presentation) nav,
+    .in-deck:not(.presentation) figcaption {
+      display: none;
+    }
+    @media (max-width: 550px) {
+      .chart {
+        padding: 12px 9px;
+      }
+      .lane .name {
+        width: 72px;
+        font-size: 16px;
+      }
+      .scale {
+        margin-left: 72px;
+        font-size: 11px;
+      }
+      .attempt b {
+        font-size: 11px;
+      }
+      nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      nav button,
+      .modes button {
+        font-size: 12px;
+      }
+      h2 {
+        min-height: 2.1em;
+      }
+      #story {
+        font-size: 16px;
+        min-height: 6em;
+      }
+      .status,
+      .readout {
+        font-size: 12px;
+      }
+    }
+    .phase {
+      display: block;
+      color: var(--green);
+      font: 600 11px/1.3 var(--sans);
+    }
+    .lane {
+      height: 60px;
+    }
+    .attempt {
+      top: 14px;
+    }
+  </style>
+  <body class="studio-figures">
+    <figure id="workflow">
+      <div class="bar">
+        <small>Centurion &nbsp; / &nbsp; Recorded workflow</small
+        ><button class="play">Play</button>
+      </div>
+      <h2></h2>
+      <div class="modes" aria-label="Recorded run">
+        <button data-mode="clean">First try</button
+        ><button data-mode="temporary">Retry succeeds</button
+        ><button data-mode="persistent">Retry fails</button>
+      </div>
+      <div class="chart">
+        <div class="scale"><span>0 ms</span><span id="duration"></span></div>
+        <div id="tracks"></div>
+        <div class="readout">
+          <span id="time"></span
+          ><input type="range" min="0" aria-label="Elapsed milliseconds" /><span
+            id="join"
+          ></span>
+        </div>
+      </div>
+      <div class="status"><strong></strong><span></span></div>
+      <nav aria-label="Workflow stages"></nav>
+      <p id="story" aria-live="polite"></p>
+      <figcaption class="controls">
+        <span>Bars show checks · Labels show child state</span>
+        <div>
+          <button aria-label="Previous stage">←</button
+          ><button aria-label="Next stage">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <details>
+      <summary>Inspect the recorded commands and outputs</summary>
+      <pre></pre>
+    </details>
+    <script src="workflow-data.js"></script>
+    <script type="module">
+      import { playback } from "../playback.js";
+      import { lanes, timeline, phase } from "./timeline.js";
+      const $ = (q) => document.querySelector(q);
+      const modes = [...document.querySelectorAll("[data-mode]")];
+      let run,
+        steps,
+        index = 0,
+        from = 0,
+        hold = true;
+      const range = $("input");
+      function load(mode) {
+        run = window.workflowRuns[mode];
+        steps = timeline(run);
+        modes.forEach((b) =>
+          b.setAttribute("aria-current", b.dataset.mode === mode),
+        );
+        range.max = run.end;
+        $("#duration").textContent = run.end + " ms";
+        $("#tracks").replaceChildren();
+        const lines = [
+          "Parent  " + run.id,
+          "Group   checks · collect_all",
+          "Replay  " + run.replay + " · changed key " + run.changed,
+        ];
+        for (const [i, name] of lanes.entries()) {
+          const child = run.lanes[name];
+          const row = document.createElement("div");
+          row.className = "lane";
+          row.innerHTML = `<div class="name">${["Order", "Pause", "Trace"][i]}<small>T${2 * i + 1} + T${2 * i + 2}</small><span class="phase"></span></div><div class="track"><i></i></div>`;
+          lines.push(
+            "",
+            name + "  " + child.id,
+            child.status + " · replay " + child.replay,
+          );
+          for (const [j, a] of child.attempts.entries()) {
+            const bar = document.createElement("div");
+            bar.className = "attempt";
+            bar.style.left = (100 * a.start) / run.end + "%";
+            bar.style.width = (100 * (a.end - a.start)) / run.end + "%";
+            bar.innerHTML = '<div class="fill"></div><b></b>';
+            row.lastChild.append(bar);
+            lines.push(
+              `check-${j + 1}   ${a.start}–${a.end} ms   exit ${a.exit}`,
+              a.output,
+            );
+          }
+          $("#tracks").append(row);
+        }
+        $("pre").textContent = lines.join("\n");
+      }
+      function draw(t) {
+        range.value = t;
+        $("#time").textContent = t + " ms";
+        $("#join").textContent = t >= run.join ? "Joined" : "Join pending";
+        const rows = document.querySelectorAll(".lane");
+        for (const [i, name] of lanes.entries()) {
+          const row = rows[i];
+          row.querySelector("i").style.left = (100 * t) / run.end + "%";
+          const child = run.lanes[name];
+          row.querySelector(".phase").textContent = phase(child, t);
+          run.lanes[name].attempts.forEach((a, j) => {
+            const bar = row.querySelectorAll(".attempt")[j],
+              done = t >= a.end;
+            bar.classList.toggle("done", done);
+            bar.classList.toggle("error", done && a.exit !== 0);
+            bar.querySelector(".fill").style.width =
+              100 *
+                Math.max(0, Math.min(1, (t - a.start) / (a.end - a.start))) +
+              "%";
+            bar.querySelector("b").textContent = done
+              ? a.exit
+                ? "Exit " + a.exit
+                : "Pass"
+              : "";
+          });
+        }
+        $(".status strong").textContent =
+          "Parent · " +
+          (t >= run.end
+            ? run.status
+            : t >= run.join
+              ? "joined"
+              : t >= run.fork
+                ? "waiting"
+                : "started");
+        $(".status span").textContent =
+          index >= 5
+            ? "Replay · " + (index === 5 ? run.replay : run.changed)
+            : Object.values(run.lanes).filter((c) => c.end <= t).length +
+              " / 3 children settled";
+        $(".status").classList.toggle(
+          "error",
+          index === 6 || (t >= run.end && run.status === "failed"),
+        );
+      }
+      load(
+        new URLSearchParams(location.search).get("run") === "persistent"
+          ? "persistent"
+          : "temporary",
+      );
+      const buttons = steps.map(([title]) => {
+        const b = document.createElement("button");
+        b.textContent = title;
+        $("nav").append(b);
+        return b;
+      });
+      playback($("figure"), {
+        buttons: "nav button",
+        startPaused: true,
+        delay: 6500,
+        render(i, paused) {
+          hold =
+            paused || matchMedia("(prefers-reduced-motion: reduce)").matches;
+          index = i;
+          const [, end, title, story] = steps[i];
+          from = i ? steps[i - 1][1] : 0;
+          $("h2").textContent = title;
+          $("#story").textContent = story;
+          draw(hold ? end : from);
+        },
+        onFrame(ms) {
+          if (hold) return;
+          const target = steps[index][1];
+          draw(Math.round(from + (target - from) * Math.min(1, ms / 1250)));
+        },
+      });
+      modes.forEach(
+        (b) =>
+          (b.onclick = () => {
+            load(b.dataset.mode);
+            buttons[index].click();
+          }),
+      );
+      range.oninput = () => {
+        const t = Number(range.value);
+        const i = steps.slice(0, 6).findLastIndex((s) => s[1] <= t);
+        buttons[Math.max(0, i)].click();
+        if (t < run.fork) {
+          $("h2").textContent = "Start the parent";
+          $("#story").textContent =
+            "The parent has started. It has yet to request the three children.";
+        }
+        draw(t);
+      };
+    </script>
+  </body>
+</html>
