@@ -195,9 +195,13 @@ The link shows the duration from the same recording metadata as the article.
 ### Game-loop replay
 
 The tick-order case study pairs the recorded C traces with a browser model.
-The article iframe accepts short command logs locally and runs both policies
-from the same starting position. Presentation and recording modes hide the
-input field and follow the twelve recorded steps.
+The article iframe and standalone playground share the same command model.
+Both policies start on square two. The timeline stores one batch per tick
+and reconstructs both states from the selected prefix. Running a new tick
+after rewinding replaces the suffix. Undo and redo keep up to 64 edits in
+memory. The KDL and spec views show recorded cases from the two policies.
+Presentation and recording modes hide the playground and retain the twelve
+recorded steps.
 
 The Undo case study embeds the Studio figure from `assets/undo-tick/`.
 Its game loads the adjacent `undo.wasm` on the same origin. Copy the figure,

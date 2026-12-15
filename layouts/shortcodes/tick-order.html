@@ -1,4 +1,5 @@
 {{ range resources.Match "tick-order/**" }}{{ $url := .RelPermalink }}{{ end }}
 {{ $player := resources.Get "tick-order/figures/tick.html" }}
+{{ with resources.Get "tick-order/figures/playground.html" }}<p><a href="{{ .RelPermalink }}">Open the command playground on its own →</a></p>{{ end }}
 <iframe class="export-figure" title="Compare two command policies and enter a custom game log" src="{{ $player.RelPermalink }}" height="620" hidden></iframe>
 <noscript><p>Right then Pause ends on square three in capture order and square two under control priority.</p></noscript>

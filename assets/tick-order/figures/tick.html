@@ -157,28 +157,6 @@
       margin-top: 9px;
       padding-top: 9px;
     }
-    details {
-      margin: 1rem 0;
-      padding: 12px;
-      border: 1px solid var(--rule);
-    }
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-    }
-    input {
-      font: inherit;
-      max-width: 90%;
-      padding: 6px;
-    }
-    output {
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      font: 16px/1.6 var(--mono);
-    }
-    .in-deck details {
-      display: none;
-    }
     @media (max-width: 540px) {
       nav {
         grid-template-columns: repeat(4, 1fr);
@@ -207,25 +185,81 @@
         </div>
       </figcaption>
     </figure>
-    <details>
-      <summary>Try your own input log</summary>
-      <p>
-        R moves right, L moves left, P pauses and U resumes. Separate ticks with
-        a slash. Two slashes leave a tick empty. The track runs from 0 to 4.
-      </p>
-      <label
-        >Commands <input value="RP/R/U/" maxlength="32" spellcheck="false"
-      /></label>
-      <p>
-        Each snapshot shows tick, position and mode. P means paused and G means
-        running. This browser model starts both loops at position two.
-      </p>
-      <output aria-live="polite"></output>
-    </details>
+    <link rel="stylesheet" href="lab.css" />
+<section id="lab" aria-label="Command playground" tabindex="0">
+  <header>
+    <small>Switchyard &nbsp; / &nbsp; Browser simulation</small
+    ><button id="reset">Reset</button>
+  </header>
+  <h2>One log, two game loops</h2>
+  <div id="lanes" aria-live="polite"></div>
+  <div class="strip">
+    <button id="repeat">▶ Replay</button>
+    <button id="prev" aria-label="Previous tick">−</button>
+    <input type="range" min="0" id="cursor" aria-label="Playback tick" />
+    <button id="next" aria-label="Next tick">+</button>
+    <b id="tick"></b>
+  </div>
+  <div class="history" aria-label="Recorded ticks"></div>
+  <div class="panel">
+    <div class="line">
+      <small id="queueTitle">Command queue</small
+      ><button id="pop">Remove last</button>
+    </div>
+    <div id="queue" aria-live="polite"></div>
+    <div class="pad">
+      <button data-key="L">← Left</button><button data-key="R">Right →</button>
+      <button data-key="P">Pause</button><button data-key="U">Resume</button>
+      <button id="step">Run tick ↵</button>
+    </div>
+    <p>
+      Focus the playground. Use ← or → to queue moves, P to pause, U to resume
+      and Enter to run a tick. An empty queue advances the clock.
+    </p>
+    <div class="line">
+      <button id="undo">↶ Undo</button><button id="redo">↷ Redo</button
+      ><button id="clear">New run</button>
+    </div>
+    <form>
+      <label for="log">Input log</label
+      ><input
+        id="log"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="32"
+        aria-describedby="hint"
+      /><button>Load</button>
+    </form>
+    <p id="hint">
+      R and L move. P pauses. U resumes. Separate ticks with / and leave a tick
+      blank to wait. Up to 32 characters.
+    </p>
+    <div id="notice" role="status"></div>
+  </div>
+  <div class="spec">
+    <small>Forma &nbsp; / &nbsp; Recorded excerpts</small>
+    <div class="pair">
+      <button data-policy="0">Capture order</button
+      ><button data-policy="1">Controls first</button>
+    </div>
+    <code id="rule"></code>
+    <div class="pair">
+      <button data-shape="0">Spec Kit</button
+      ><button data-shape="1">OpenSpec</button>
+    </div>
+    <pre id="excerpt"></pre>
+    <p>
+      The recorded case always uses Right then Pause. Select a policy to see its
+      rule and expected snapshot. Your own inputs run locally above.
+    </p>
+  </div>
+</section>
+<script type="module" src="lab.js"></script>
+
     <script src="tick-data.js"></script>
     <script type="module">
       import { playback } from "../playback.js";
-      import { replay } from "./sim.js";
+
       function board(container, x) {
         const track = node("div", "");
         track.className = "track";
@@ -239,29 +273,6 @@
         }
         container.append(track);
       }
-      const input = document.querySelector("input"),
-        out = document.querySelector("output");
-      function compare() {
-        out.replaceChildren();
-        try {
-          for (const mode of [false, true]) {
-            const trace = replay(input.value.toUpperCase(), mode);
-            out.append(
-              node(
-                "div",
-                (mode ? "Controls first" : "Capture order") +
-                  "\n" +
-                  trace.join("  "),
-              ),
-            );
-            board(out, Number(trace.at(-1).split(":")[1]));
-          }
-        } catch (error) {
-          out.textContent = error.message;
-        }
-      }
-      input.addEventListener("input", compare);
-      compare();
       const root = document.querySelector("figure");
       const r = window.tickOrder;
       const rows = [
