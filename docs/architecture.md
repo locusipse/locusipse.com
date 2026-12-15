@@ -82,6 +82,13 @@ query parameter handling in `figures/player.js` and the matching
 `.embedded` selectors in `figures/index.html`. Keep the slide deck separate. Hugo publishes these resources only when it renders
 the shortcode. The site build needs no additional tools.
 
+The [Planar article](../content/writing/planar/index.md) uses
+[its own template](../layouts/writing/planar.html). Its front matter
+supplies the duration and a list of chapter times, labels and titles.
+The `planar-ledger` shortcode publishes the replay under `assets/planar/`
+when the article renders. It starts paused. Readers without JavaScript
+can follow the commands and results in the article.
+
 ## Styling and theme
 
 `assets/css/main.css` holds both themes as CSS variables. Dark is the

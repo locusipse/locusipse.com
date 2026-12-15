@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" class="studio-theme">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Planar · A recorded handoff</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <style>
+    body {
+      margin: 0 auto;
+      width: min(94%, 700px);
+    }
+    .in-deck {
+      display: grid;
+      align-items: center;
+    }
+    figure#ledger {
+      margin: 0;
+      padding: 10px 0 0;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 15px 0 22px;
+      font: 15px var(--sans);
+    }
+    header b {
+      color: var(--green);
+      background: var(--wash);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    header b[data-active] {
+      color: var(--red);
+      background: var(--tint);
+    }
+    nav {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin: 18px 0;
+    }
+    nav button {
+      border: 1px solid var(--rule);
+      padding: 10px 0;
+      font-size: 14px;
+    }
+    article {
+      border: 1px solid var(--rule);
+      background: var(--tile);
+      box-shadow: 4px 4px var(--rule);
+      padding: 0 24px;
+      margin: 0 4px 24px 0;
+    }
+    section {
+      padding: 16px 0;
+      min-height: 106px;
+    }
+    section + section {
+      border-top: 1px solid var(--rule);
+    }
+    code {
+      display: block;
+      color: var(--muted);
+      font: 16px/1.5 var(--mono);
+      overflow-wrap: anywhere;
+    }
+    strong {
+      display: block;
+      font: 23px/1.3 var(--mono);
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+    section:last-child strong {
+      color: var(--green);
+    }
+    section.bad strong {
+      color: var(--red);
+    }
+    body.in-deck:not(.presentation) .controls {
+      display: none;
+    }
+    body.in-deck:not(.presentation) {
+      padding-bottom: 70px;
+      box-sizing: border-box;
+    }
+    ol {
+      display: none;
+    }
+    .in-deck:not(.presentation) nav {
+      display: none;
+    }
+    .in-deck:not(.presentation) ol {
+      display: flex;
+      list-style: none;
+      padding: 0;
+      margin: 38px 0 36px;
+    }
+    li {
+      flex: 1;
+      position: relative;
+      color: var(--muted);
+      text-align: center;
+      font: 15px var(--sans);
+    }
+    li:before {
+      content: "";
+      position: absolute;
+      height: 2px;
+      bottom: 34px;
+      left: 0;
+      right: 0;
+      background: var(--rule);
+    }
+    li:after {
+      content: "";
+      position: absolute;
+      bottom: 29px;
+      left: calc(50% - 6px);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--rule);
+    }
+    li.past:before,
+    li.past:after,
+    li.current:after {
+      background: var(--green);
+    }
+    li.current {
+      color: var(--green);
+      font-weight: bold;
+    }
+    li.current:before {
+      background: linear-gradient(to right, var(--green) 50%, var(--rule) 50%);
+    }
+    li.current:after {
+      box-shadow: 0 0 0 6px var(--wash);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      li.current:after {
+        animation: arrive 0.5s ease-out;
+      }
+    }
+    @keyframes arrive {
+      from {
+        transform: scale(0.3);
+      }
+    }
+    @media (max-width: 560px) {
+      nav {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      article {
+        padding: 0 12px;
+      }
+      strong {
+        font-size: 17px;
+      }
+      code {
+        font-size: 13px;
+      }
+      nav button {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <body class="studio-figures">
+    <figure id="ledger">
+      <div class="bar">
+        <small>Planar &nbsp; / &nbsp; Recorded example</small
+        ><button class="play">Play</button>
+      </div>
+      <h2></h2>
+      <ol>
+        <li>Specification</li>
+        <li>Author</li>
+        <li>Handoff</li>
+        <li>Review</li>
+        <li>Completion</li>
+      </ol>
+      <nav aria-label="Choose a step"></nav>
+      <header><span></span><b></b></header>
+      <article aria-live="polite">
+        <section><code></code><strong></strong></section>
+        <section><code></code><strong></strong></section>
+      </article>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous step">←</button
+          ><button aria-label="Next step">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <script src="ledger-data.js"></script>
+    <script type="module">
+      import { playback } from "../playback.js";
+      const root = document.querySelector("figure");
+      const steps = window.planarExample.steps;
+      for (const [name] of steps) {
+        const button = document.createElement("button");
+        button.textContent = name;
+        root.querySelector("nav").append(button);
+      }
+      playback(root, {
+        buttons: "nav button",
+        delay: 8000,
+        startPaused: true,
+        render(i) {
+          const [, title, owner, status, a, b, c, d, note] = steps[i];
+          root.querySelector("h2").textContent = title;
+          root.querySelector("header span").textContent =
+            String(i + 1).padStart(2, "0") +
+            " / " +
+            steps.length +
+            "    ·    " +
+            owner;
+          const badge = root.querySelector("header b");
+          badge.textContent = status;
+          badge.toggleAttribute("data-active", status === "Active");
+          root.querySelectorAll("section").forEach((el, j) => {
+            const [label, value] = j ? [c, d] : [a, b];
+            el.querySelector("code").textContent = label;
+            el.querySelector("strong").textContent = value;
+            el.classList.toggle("bad", label.includes("FAIL"));
+          });
+          root.querySelector("figcaption span").textContent = note;
+          const phase = [3, 7, 9, 12, 14].findIndex((end) => i < end);
+          root.querySelectorAll("li").forEach((el, j) => {
+            el.className = j < phase ? "past" : j === phase ? "current" : "";
+          });
+          const card = root.querySelector("article");
+          card.classList.remove("fade");
+          void card.offsetWidth;
+          card.classList.add("fade");
+        },
+      });
+    </script>
+  </body>
+</html>

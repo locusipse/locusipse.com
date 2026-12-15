@@ -1,0 +1,4 @@
+{{ range resources.Match "planar/**" }}{{ $url := .RelPermalink }}{{ end }}
+{{ $player := resources.Get "planar/figures/ledger.html" }}
+<iframe class="planar-figure" title="Replay the two claims and the shopping-list check" src="{{ $player.RelPermalink }}" height="620" hidden></iframe>
+<noscript><p>Item 1 remained active through the commit, release and second claim. It closed when the reviewer recorded the two results.</p></noscript>

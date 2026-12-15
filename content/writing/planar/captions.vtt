@@ -1,0 +1,80 @@
+WEBVTT
+
+1
+00:00:00.480 --> 00:00:03.040
+The change is committed. Is the work done?
+
+2
+00:00:03.840 --> 00:00:07.200
+Planar keeps a record of what the next session
+still needs to check.
+
+3
+00:00:08.680 --> 00:00:12.601
+Our shopping list has one rule. Keep entries
+in the order we added them.
+
+4
+00:00:15.480 --> 00:00:20.040
+We put Tea before apples. Both versions pass,
+even the one that sorts the list.
+
+5
+00:00:22.280 --> 00:00:26.680
+Capital T sorts before lowercase a. The wrong
+version looks right.
+
+6
+00:00:29.080 --> 00:00:33.880
+In Planar, the author claims item one. The job
+is to make the test catch sorting.
+
+7
+00:00:35.880 --> 00:00:39.801
+The author changes one letter, in both the
+input and the expected result.
+
+8
+00:00:42.680 --> 00:00:46.601
+A Git hook records the commit in Planar. It
+has no work item yet.
+
+9
+00:00:49.480 --> 00:00:54.280
+The author links the commit to item one. Look
+at the status. It's still active.
+
+10
+00:00:56.280 --> 00:01:00.600
+Now the author releases the claim and leaves a
+question for the next session.
+
+11
+00:01:03.080 --> 00:01:07.320
+Run both exporters. Does only the one that
+keeps insertion order pass?
+
+12
+00:01:09.880 --> 00:01:13.720
+The reviewer claims the same item. The linked
+commit is still there.
+
+13
+00:01:16.680 --> 00:01:21.400
+This time, tea starts with a lowercase t.
+Sorting puts apples first.
+
+14
+00:01:23.480 --> 00:01:27.560
+The correct version passes. The sorting
+version fails the revised check.
+
+15
+00:01:30.280 --> 00:01:34.920
+The reviewer records the result and closes the
+item. Both claims stay on file.
+
+16
+00:01:37.080 --> 00:01:41.720
+The commit tells us what changed. The review
+tells us why we could close the item.
