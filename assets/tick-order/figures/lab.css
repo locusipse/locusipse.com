@@ -1,0 +1,234 @@
+.in-deck #lab {
+  display: none;
+}
+#lab {
+  margin: 26px 0 0;
+  padding: 12px 0 18px;
+  border-block: 1px solid var(--ink);
+  font: 15px/1.5 var(--sans);
+  color: var(--ink);
+  --accent: var(--green);
+  &:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+  header,
+  .line,
+  .strip,
+  form,
+  .history,
+  .pair,
+  .pad {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  header,
+  .line {
+    justify-content: space-between;
+  }
+  h2 {
+    margin: 6px 0 18px;
+  }
+  p {
+    font: 14px/1.45 var(--sans);
+    margin: 8px 0;
+    color: var(--muted);
+  }
+  button,
+  input {
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    min-height: 40px;
+    touch-action: manipulation;
+  }
+  button {
+    padding: 7px 10px;
+    font: 600 14px var(--sans);
+  }
+  button:disabled {
+    opacity: 0.45;
+    cursor: default;
+    text-decoration: none;
+    color: inherit;
+  }
+  button:not(:disabled):hover {
+    background: var(--wash);
+    color: var(--ink);
+  }
+  input {
+    min-width: 0;
+    flex: 1;
+    accent-color: var(--green);
+    background: var(--tile);
+    color: inherit;
+    font: 16px var(--mono);
+  }
+  .lane {
+    padding: 12px 16px;
+    background: var(--tile);
+    border: 1px solid var(--rule);
+    margin-top: 6px;
+  }
+  .lane:first-child {
+    --accent: var(--red);
+  }
+  .order {
+    font: 14px/1.6 var(--mono);
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .lane b {
+    color: var(--accent);
+    font: normal 21px var(--display);
+  }
+  .lane .state {
+    font: 14px var(--mono);
+  }
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: relative;
+    margin-top: 10px;
+    isolation: isolate;
+  }
+  .rail span {
+    text-align: center;
+    padding-top: 42px;
+    font: 13px var(--mono);
+    background: linear-gradient(var(--rule), var(--rule)) center 26px/100% 2px
+      no-repeat;
+  }
+  .rail span:before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    margin-left: 0;
+    width: 2px;
+    height: 11px;
+    background: var(--rule);
+  }
+  .rail svg {
+    position: absolute;
+    top: 0;
+    width: 20%;
+    height: 39px;
+    left: calc(var(--x) * 20%);
+    color: var(--accent);
+    transition: left 0.24s ease;
+    z-index: 1;
+  }
+  .rail .lamp {
+    fill: var(--paper);
+  }
+  .lane[data-paused="true"] .lamp {
+    fill: var(--accent);
+  }
+  .strip {
+    margin: 12px 0;
+  }
+  #cursor {
+    width: 100%;
+    background: none;
+  }
+  .history {
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .history button {
+    font: 14px var(--mono);
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .panel {
+    padding: 14px;
+    border: 1px solid var(--rule);
+    background: var(--tile);
+  }
+  #queue {
+    font: 16px var(--mono);
+    padding: 10px;
+    background: var(--wash);
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+  .pad,
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .pair {
+    grid-template-columns: 1fr 1fr;
+    margin: 10px 0;
+  }
+  #step,
+  #repeat {
+    color: var(--tile);
+    background: var(--green);
+  }
+  #notice {
+    color: var(--red);
+    margin-top: 5px;
+  }
+  form {
+    margin-top: 12px;
+  }
+  #log {
+    padding: 6px;
+  }
+  .spec {
+    margin-top: 18px;
+  }
+  code,
+  pre {
+    font: 15px/1.55 var(--mono);
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: 12px;
+    background: var(--tile);
+    border-left: 3px solid var(--green);
+  }
+  @media (max-width: 540px) {
+    .pad {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    #step {
+      grid-column: span 2;
+    }
+    .lane,
+    .panel {
+      padding: 10px;
+    }
+    .lane .line {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .lane b {
+      font-size: 19px;
+    }
+    button {
+      font-size: 13px;
+      padding: 7px;
+    }
+    .strip {
+      gap: 3px;
+    }
+    #tick {
+      font-size: 12px;
+    }
+    .line {
+      flex-wrap: wrap;
+    }
+    code,
+    pre {
+      font-size: 13px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail svg {
+      transition: none;
+    }
+  }
+}

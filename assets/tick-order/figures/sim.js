@@ -5,9 +5,7 @@ export function replay(log, controlsFirst) {
   let x = 2,
     paused = false;
   return log.split("/").map((batch, index) => {
-    const commands = controlsFirst
-      ? batch.replace(/[RL]/g, "") + batch.replace(/[PU]/g, "")
-      : batch;
+    const commands = dispatchOrder(batch, controlsFirst);
     for (const c of commands) {
       if (c === "P") paused = true;
       if (c === "U") paused = false;
@@ -16,4 +14,10 @@ export function replay(log, controlsFirst) {
     }
     return [index + 1, x, paused ? "P" : "G"].join(":");
   });
+}
+
+export function dispatchOrder(batch, controlsFirst) {
+  return controlsFirst
+    ? batch.replace(/[RL]/g, "") + batch.replace(/[PU]/g, "")
+    : batch;
 }
