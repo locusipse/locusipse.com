@@ -1,0 +1,6 @@
+{{ range slice "theme.css" "playback.js" "modes.js" }}
+  {{ $asset := resources.Get (printf "planar/%s" .) | resources.Copy (printf "colours/%s" .) }}
+  {{ $url := $asset.RelPermalink }}
+{{ end }}
+{{ $player := resources.Get "colours/figures/colours.html" }}
+<iframe class="colours-figure" title="Compare ordered sessions, parallel execution, overlap and the join" src="{{ $player.RelPermalink }}" height="580" hidden></iframe>

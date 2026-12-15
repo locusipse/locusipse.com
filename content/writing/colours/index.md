@@ -20,6 +20,21 @@ The common interval begins at the latest of the three start times and ends at th
 
 The parent workflow had a separate obligation. It could collect the results only after every branch had finished. Workbench compared the join with the completion of the last branch and confirmed that the parent collected one result from each.
 
+The join resolved **1.852 seconds** after the last turn finished. This
+second interval starts after the common interval has already ended.
+It includes everything between that last finish and the join. We
+cannot tell from the two timestamps how much of it the parent spent
+collecting results.
+
+## Read the timeline
+
+Select **Overlap** to see the interval when all three sessions were
+running. Then select **Join** to see what the parent had to wait for.
+The two durations come from the recorded run. The positions and lengths
+of the individual bars are illustrative.
+
+{{< colours-history >}}
+
 ## Results of the ten checks
 
 All ten checks passed across the two workflows. They covered file contents, the order of the edits, the common interval and the parent’s collection of results. These observations concern the two recorded executions. They do not establish how frequently a subsequent run would produce the same outcome.
