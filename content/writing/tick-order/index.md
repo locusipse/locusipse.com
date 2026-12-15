@@ -2,7 +2,6 @@
 title: "Does the player move?"
 layout: tick-order
 date: 2026-12-15
-draft: true
 tags: [demo, machina]
 description: "Right and Pause arrive in the same tick. We change one rule in Forma, implement it in C and use Planar and Centurion to follow the result through review."
 ---
