@@ -2,7 +2,6 @@
 title: "Why did apples come first?"
 layout: export-proof
 date: 2026-12-15
-draft: true
 tags: [demo, machina]
 description: "We added tea first. The exported list put apples first. Follow a one-line fix through Forma, Planar and Centurion."
 ---
