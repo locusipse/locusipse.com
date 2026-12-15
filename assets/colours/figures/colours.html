@@ -1,0 +1,233 @@
+<!doctype html>
+<html class="studio-theme" lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Colours · Reading the execution history</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <style>
+    body {
+      margin: 0 auto;
+      width: min(94%, 700px);
+    }
+    .in-deck {
+      display: grid;
+      align-items: center;
+    }
+    figure#history {
+      margin: 0;
+      padding: 10px 0 0;
+    }
+    nav {
+      display: flex;
+      gap: 4px;
+    }
+    nav button {
+      flex: 1;
+      border: 1px solid var(--rule);
+    }
+    svg {
+      width: 100%;
+      display: block;
+      margin: 24px 0 16px;
+      background: var(--tile);
+      border: 1px solid var(--rule);
+    }
+    svg text {
+      fill: var(--ink);
+      font: 18px var(--mono);
+    }
+    svg .label {
+      fill: var(--muted);
+      font: 16px var(--sans);
+    }
+    svg .measure {
+      fill: var(--green);
+      font: bold 18px var(--sans);
+    }
+    svg line {
+      stroke: var(--rule);
+      stroke-dasharray: 4 5;
+    }
+    svg .bar {
+      transform-box: fill-box;
+      transform-origin: left;
+    }
+    .output {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      border-block: 1px solid var(--rule);
+      padding: 14px 0;
+      margin-bottom: 16px;
+    }
+    .output b {
+      color: var(--green);
+      font: normal 34px var(--display);
+      white-space: nowrap;
+    }
+    .output span {
+      font: 18px/1.4 var(--serif);
+    }
+    .in-deck:not(.presentation) nav,
+    .in-deck:not(.presentation) .controls {
+      display: none;
+    }
+    .in-deck:not(.presentation) {
+      box-sizing: border-box;
+      padding-bottom: 66px;
+    }
+    @media (max-width: 530px) {
+      nav button {
+        font-size: 12px;
+        padding: 8px 1px;
+      }
+      .output {
+        display: block;
+      }
+      .output span {
+        display: block;
+        font-size: 16px;
+      }
+      svg text,
+      svg .measure,
+      svg .label {
+        font-size: 22px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .bar {
+        animation: extend 1s ease-out both;
+      }
+      .reveal-mark {
+        animation: appear 0.5s 0.8s both;
+      }
+    }
+    @keyframes extend {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    @keyframes appear {
+      from {
+        opacity: 0;
+      }
+    }
+  </style>
+  <body class="studio-figures">
+    <figure id="history">
+      <div class="bar">
+        <small>Colours · Schematic · Not to scale</small
+        ><button class="play">Play</button>
+      </div>
+      <h2></h2>
+      <nav aria-label="Choose an observation"></nav>
+      <svg viewBox="0 0 660 264" role="img"></svg>
+      <div class="output" aria-live="polite"><b></b><span></span></div>
+      <figcaption class="controls">
+        <span></span>
+        <div>
+          <button aria-label="Previous observation">←</button
+          ><button aria-label="Next observation">→</button>
+        </div>
+      </figcaption>
+    </figure>
+    <script type="module">
+      import { playback } from "../playback.js";
+      const root = document.querySelector("figure");
+      const observations = [
+        [
+          "Ordered",
+          "Did the first session finish in time?",
+          "One file",
+          "The first session finished before the second began.",
+          "The file contains red followed by blue. The history establishes the order of the sessions.",
+        ],
+        [
+          "Parallel",
+          "Three outputs in separate directories",
+          "Three files",
+          "Each branch could write its result independently.",
+          "The same files could have come from three successive sessions.",
+        ],
+        [
+          "Overlap",
+          "When were all three running?",
+          "9.525 s",
+          "From the last start to the first finish.",
+          "The shaded band measures the common interval. It does not tell us how much time was saved.",
+        ],
+        [
+          "Join",
+          "When could the parent collect the results?",
+          "1.852 s",
+          "From the last turn’s finish to the join. All ten checks passed.",
+          "The join returned one result from each branch. The check covers this recorded run.",
+        ],
+      ];
+      for (const [name] of observations) {
+        const b = document.createElement("button");
+        b.textContent = name;
+        root.querySelector("nav").append(b);
+      }
+      const svg = root.querySelector("svg");
+      const text = (x, y, s, cls = "", anchor = "start") =>
+        `<text class="${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
+      function render(i) {
+        const [, title, value, detail, note] = observations[i];
+        root.querySelector("h2").textContent = title;
+        root.querySelector(".output b").textContent = value;
+        root.querySelector(".output span").textContent = detail;
+        root.querySelector("figcaption span").textContent = note;
+        svg.setAttribute("aria-label", title + " " + value + ". " + detail);
+        const rows = i
+          ? [
+              ["red", 112, 437],
+              ["2", 220, 490],
+              ["green", 170, 385],
+            ]
+          : [
+              ["red", 108, 310],
+              ["blue", 350, 590],
+            ];
+        const marks =
+          i === 2
+            ? [220, 385, "Last start", "First finish"]
+            : i === 3
+              ? [490, 610, "Last finish", "Join"]
+              : null;
+        const bars = rows
+          .map(([label, start, end], j) => {
+            const y = (i ? 78 : 94) + j * (i ? 54 : 76);
+            const colour =
+              label === "red"
+                ? "var(--red)"
+                : label === "blue"
+                  ? "#527ea8"
+                  : label === "green"
+                    ? "var(--green)"
+                    : "var(--muted)";
+            return (
+              text(26, y + 6, label) +
+              `<rect class="bar" x="${start}" y="${y - 9}" width="${end - start}" height="18" rx="3" fill="${colour}"/>`
+            );
+          })
+          .join("");
+        let overlay = "";
+        if (marks) {
+          const [a, b, left, right] = marks;
+          overlay = `<g class="reveal-mark"><rect x="${a}" width="${b - a}" y="43" height="172" fill="var(--green)" opacity=".14"/><line x1="${a}" x2="${a}" y1="40" y2="218"/><line x1="${b}" x2="${b}" y1="40" y2="218"/>${text(a, 29, left, "label", i === 3 ? "end" : "middle")}${text(b, 29, right, "label", "middle")}${text((a + b) / 2, 244, value, "measure", "middle")}</g>`;
+        } else
+          overlay =
+            text(105, 32, "Session activity", "label") +
+            text(594, 242, "Time →", "label", "end");
+        svg.innerHTML = bars + overlay;
+      }
+      playback(root, {
+        buttons: "nav button",
+        delay: 8000,
+        startPaused: true,
+        render,
+      });
+    </script>
+  </body>
+</html>

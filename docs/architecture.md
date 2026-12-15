@@ -89,6 +89,12 @@ The `planar-ledger` shortcode publishes the replay under `assets/planar/`
 when the article renders. It starts paused. Readers without JavaScript
 can follow the commands and results in the article.
 
+The Colours article embeds the `colours-history` figure. Its shortcode
+copies the same playback modules and theme used by the Planar replay.
+The figure labels the timeline as a schematic. The film keeps the
+original audio, captions and Explorer clip at 1:03 so existing chapter
+links still reach the recorded branches.
+
 ## Styling and theme
 
 `assets/css/main.css` holds both themes as CSS variables. Dark is the
