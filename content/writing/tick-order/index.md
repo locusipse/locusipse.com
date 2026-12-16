@@ -58,7 +58,7 @@ before adopting the policy.
 We supplied concrete cases and projected the same map twice. The shape
 changes how the work is packaged. In Spec Kit, the dispatch unit gets
 its own spec, plan and task list. Its scope limits the edit to
-`src/simulation/`. Here is the generated case in `dispatch/spec.md`.
+`src/simulation/`. Here is the generated case in the unit's spec.
 
 ```markdown
 - **order.1**, move then pause
@@ -68,7 +68,7 @@ its own spec, plan and task list. Its scope limits the edit to
 ```
 
 OpenSpec groups the work into one change with a proposal, design, tasks
-and requirements. In `initial/specs/dispatch/spec.md` the same case reads
+and requirements. In the change's dispatch spec the same case reads
 
 ```markdown
 #### Scenario: move then pause
