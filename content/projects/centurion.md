@@ -12,6 +12,7 @@ demo: colours
 caseStudy: "/writing/colours/"
 caseLabel: "Watch the Colours experiment"
 firstLink: Execution history
+github: "https://github.com/locusipse/centurion"
 description: "Centurion runs agent workflows written in Lua. Each call to a model or tool produces a record of the operation and its outcome. The engine can use those outcomes to replay the decisions made during the run."
 summary: "Centurion runs agent workflows and records the results of model and tool calls. During replay the engine supplies the recorded results to the workflow."
 steps:
