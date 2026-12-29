@@ -59,6 +59,8 @@ pause example in the Spec Kit output.
 Switch the output shape to OpenSpec with
 `forma project --shape openspec` and the example gets its own scenario.
 
+*Note, 2026-12-29: Forma has since removed the `--shape` option, so this command no longer runs in the current release.*
+
 ```markdown
 #### Scenario: undo a pause
 

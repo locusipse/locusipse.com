@@ -25,7 +25,7 @@ steps:
     text: "The outgoing session records the outstanding action. A reviewer can then inspect the relevant change and the decision that remains open, even when the conversation that led to the change is unavailable."
   - number: IV
     title: Access
-    text: "The standalone and Python command-line programs use the same SQLite database. The Planar plugin provides skills for Claude Code and Codex that operate through the command line."
+    text: "The command-line program keeps the ledger in a SQLite database. The Planar plugin provides skills for Claude Code and Codex that operate through the command line."
 ---
 
 After installation, choose a private directory outside the tracked repository. From its parent directory, run the following command to inspect the state of the ledger without connecting to a remote service.

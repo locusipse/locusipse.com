@@ -57,6 +57,8 @@ really does let the same player continue.
 
 ## How to change the shape
 
+*Note, 2026-12-29: this post describes Forma as it was on 2026-12-13. Forma has since removed the intent map, the `--shape` option, the `/forma:shape` skill and `forma trace`, so the commands described here no longer run in the current release.*
+
 The command-line program includes Spec Kit and OpenSpec. The
 `--shape` option also accepts a folder containing a custom shape.
 These commands write to separate folders, so the three results can be

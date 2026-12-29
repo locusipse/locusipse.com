@@ -38,6 +38,11 @@ section:
 | `/writing/` | `layouts/writing/list.html` |
 | Forma case study | `layouts/writing/forma.html` |
 | Colours | `layouts/writing/colours.html` |
+| Planar case study | `layouts/writing/planar.html` |
+| Shopping-list export | `layouts/writing/export-proof.html` |
+| Game loop | `layouts/writing/tick-order.html` |
+| Undo | `layouts/writing/undo-tick.html` |
+| Workflow replay | `layouts/writing/workflow-replay.html` |
 | A standard post | `layouts/writing/single.html` |
 | About (`layout: about`) | `layouts/about.html` |
 | Any other list or single page | `layouts/list.html`, `layouts/single.html` |
@@ -58,13 +63,13 @@ The homepage and Centurion page share the `join`, `recording-link` and `player`
 partials. `assets/js/player.js` opens a native dialog and seeks to the
 requested time. Without JavaScript the links open the article or recording.
 Each filmed case study keeps one MP4, a poster and English captions in
-its page bundle. All three filmed articles use `video.html` to
+its page bundle. The filmed articles use `video.html` to
 select the bundle’s MP4. Their chapter links seek within the inline player.
 The `demo-video` shortcode uses the same partial.
 The header has a skip link and a compact disclosure on phones. The theme
 script also handles Escape and focus leaving the menu.
 
-The three writing templates share `post-byline.html`, which links each
+The writing templates share `post-byline.html`, which links each
 tag to its Hugo term page. The Forma article uses the `forma-figure`
 shortcode to show a specification comparison, a game replay, a terminal
 recording and a walkthrough of the specification, plan, tasks, C source
@@ -203,10 +208,10 @@ memory. The KDL and spec views show recorded cases from the two policies.
 Presentation and recording modes hide the playground and retain the twelve
 recorded steps.
 
-The Undo case study embeds the Studio figure from `assets/undo-tick/`.
+The Undo case study embeds the figure from `assets/undo-tick/`.
 Its game loads the adjacent `undo.wasm` on the same origin. Copy the figure,
 receipt script, module and shared styles and playback scripts together after
-Studio's `make undo-web` compares the twelve native and browser traces.
+the figure source's `make undo-web` compares the twelve native and browser traces.
 
 ### Workflow replay
 
