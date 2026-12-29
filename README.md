@@ -9,8 +9,10 @@ GitHub Pages on every push to `main`.
 
 The Projects index presents Centurion, Planar and Forma.
 The editorial homepage follows the Colours demonstration. The Centurion
-page explains execution and replay. Writing includes "What is Centurion?"
-and the captioned Colours video. The six sample posts are drafts.
+page explains execution and replay. Writing includes "Execution and replay in
+Centurion" and the case studies on Colours, Forma, Planar, the shopping-list
+export and the game loop. The six sample posts and the Undo and workflow
+replay case studies are drafts.
 
 ## Getting started
 
